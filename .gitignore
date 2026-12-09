@@ -1,0 +1,5 @@
+# WorkBuddy 的本地项目数据（含应用清单），不进仓库
+.workbuddy/
+
+# 应用标记文件，发布后由工具写入，不进仓库
+.wbapp_*.genie

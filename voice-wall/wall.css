@@ -1,0 +1,132 @@
+/* 声音留言墙 — page only. The pill's own rules live in
+   voice-note.css, so that file can be dropped into any page. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    padding: 0 16px 48px;
+}
+
+.wall {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.wall-head {
+    padding: 40px 0 8px;
+    text-align: center;
+}
+
+.wall-head h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.wall-head p {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+/* the recorder: a fixed-height block so opening the pill
+   never moves the wall below it */
+.wall-rec {
+    padding: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wall-status {
+    min-height: 22px;
+    font-size: 0.85rem;
+    color: #8a8a8a;
+    text-align: center;
+}
+
+.wall-status[data-kind="error"] {
+    color: #c0392b;
+}
+
+.wall-board {
+    margin-top: 8px;
+}
+
+.wall-grid {
+    /* flex rather than grid so that one note sits in the middle
+       of the page instead of hugging the left edge */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 24px;
+}
+
+.wall-empty {
+    text-align: center;
+    color: #999;
+    font-size: 0.9rem;
+    padding: 24px 0 8px;
+}
+
+.wall-empty[hidden] {
+    display: none;
+}
+
+/* one note on the wall: the pill, plus the moment it was left */
+.voice {
+    flex: 1 1 280px;
+    min-width: 0;
+    max-width: 320px;
+}
+
+.voice .vn {
+    --w: 100%;
+    width: var(--w);
+}
+
+.voice-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 6px 0;
+    font-size: 0.78rem;
+    color: #8a8a8a;
+}
+
+.voice-meta .who {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wall-foot {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.wall-foot a {
+    color: #666;
+    text-decoration: none;
+}
+
+.wall-foot a:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+    .wall-head {
+        padding-top: 28px;
+    }
+}

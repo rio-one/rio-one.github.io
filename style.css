@@ -369,6 +369,35 @@ a:hover {
     padding: 0 4px;
 }
 
+/* 声音留言入口：一个 pill 形状的链接，和 Giscus 那行说明区分开 */
+#guestbook .voice-link {
+    margin: 14px 0 18px;
+    font-size: 0.95rem;
+}
+
+#guestbook .voice-link a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#guestbook .voice-link a:hover {
+    background-color: #4a4a4a;
+    color: #aac7ff;
+    transform: translateY(-1px);
+}
+
+#guestbook .voice-link span {
+    margin-left: 10px;
+    font-size: 0.85rem;
+    color: #8a8a8a;
+}
+
 /* Giscus 在移动端自适应 */
 .giscus,
 .giscus-wrapper {

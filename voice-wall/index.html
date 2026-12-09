@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>声音留言墙 | 王睿尧</title>
+    <meta name="description" content="按住说话，声音留在这里。任何人打开这一页都听得到。">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="voice-note.css">
+    <link rel="stylesheet" href="wall.css">
+</head>
+<body>
+    <main class="wall">
+        <header class="wall-head">
+            <h1>声音留言墙</h1>
+            <p>按住说话，松手就留在这里。你留下的声音，别人打开这一页就能听到。</p>
+        </header>
+
+        <section class="wall-rec" aria-label="录音">
+            <div id="rec"></div>
+            <p class="wall-status" id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="wall-board" aria-label="留言">
+            <p class="wall-empty" id="empty">还没有人说话，你是第一个。</p>
+            <div class="wall-grid" id="list"></div>
+        </section>
+
+        <footer class="wall-foot">
+            <a href="https://rio-one.github.io/">← 回到主页</a>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+    <script src="VoiceNote.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
