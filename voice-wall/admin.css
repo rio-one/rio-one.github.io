@@ -1,0 +1,385 @@
+/* ══ 声音留言墙 · 管理页 ═══════════════════════════════════
+   An operator's page, not a visitor's: denser, ruled, numbers in
+   tabular figures. It borrows the pill from voice-note.css for
+   the one place a note is actually listened to, and stays out of
+   that file's way otherwise. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    padding: 0 16px 48px;
+}
+
+.adm {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.adm-head {
+    padding: 40px 0 20px;
+}
+
+.adm-head h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.adm-head p {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #666;
+}
+
+/* ── the gate ─────────────────────────────────────────────── */
+.adm-form {
+    display: flex;
+    gap: 10px;
+}
+
+.adm-key {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    font-size: 15px;
+    color: #333;
+}
+
+.adm-key:focus {
+    outline: none;
+    border-color: #333;
+    box-shadow: 0 0 0 3px rgba(170, 199, 255, 0.55);
+}
+
+.adm-go {
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 10px;
+    background: #333;
+    color: #fff;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 160ms ease, scale 160ms ease;
+}
+
+.adm-go:hover {
+    background: #000;
+}
+
+.adm-go:active {
+    scale: 0.98;
+}
+
+.adm-go:focus-visible {
+    outline: 2px solid #aac7ff;
+    outline-offset: 2px;
+}
+
+/* ── the panel ────────────────────────────────────────────── */
+.adm-panel[hidden] {
+    display: none;
+}
+
+.adm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 0 14px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.adm-count {
+    font-size: 0.85rem;
+    color: #666;
+    font-variant-numeric: tabular-nums;
+}
+
+.adm-acts {
+    display: flex;
+    gap: 8px;
+}
+
+.adm-btn {
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.adm-btn:hover {
+    border-color: #333;
+}
+
+.adm-btn:focus-visible {
+    outline: 2px solid #aac7ff;
+    outline-offset: 2px;
+}
+
+.adm-btn-danger {
+    color: #c0392b;
+    border-color: #e6c9c6;
+}
+
+.adm-btn-danger:hover {
+    color: #fff;
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+/* ── the one shared player ────────────────────────────────── */
+.adm-player {
+    padding: 20px 0 18px;
+    display: flex;
+    justify-content: center;
+}
+
+/* the pill is voice-note.css's; only its width is ours, so a
+   long note and a short one keep the same footprint */
+.adm-player .vn {
+    --w: 340px;
+}
+
+.adm-player .vn-play[disabled] {
+    cursor: default;
+    opacity: 0.35;
+}
+
+/* what the bar says before a note is picked */
+.adm-player .vn-hold {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--fill-on);
+    opacity: 0.45;
+    pointer-events: none;
+    letter-spacing: 0;
+}
+
+/* .vn-in is display:flex and .vn-hold is display:grid, so the
+   [hidden] attribute alone cannot win — say it here */
+.adm-player .vn-in[hidden],
+.adm-player .vn-hold[hidden] {
+    display: none;
+}
+
+/* ── the list ─────────────────────────────────────────────── */
+.adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.adm-table th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #999;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+}
+
+.adm-table th:last-child,
+.adm-table td:last-child {
+    text-align: right;
+    width: 150px;
+}
+
+.adm-table td:last-child {
+    white-space: nowrap;
+}
+
+.adm-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.86rem;
+    vertical-align: middle;
+}
+
+.adm-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.adm-table tbody tr {
+    transition: background 140ms ease;
+}
+
+.adm-table tbody tr:hover {
+    background: #fafafa;
+}
+
+/* the row whose sound is in the player */
+.adm-table tbody tr[data-on] {
+    background: #f2f6ff;
+}
+
+.adm-table td.when {
+    color: #333;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.adm-table td.len,
+.adm-table td.kind {
+    color: #888;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.adm-play,
+.adm-del {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.adm-play {
+    color: #333;
+    margin-right: 6px;
+}
+
+.adm-play:hover {
+    border-color: #333;
+}
+
+.adm-del {
+    color: #c0392b;
+    border-color: #e6c9c6;
+}
+
+.adm-del:hover {
+    color: #fff;
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+.adm-play:focus-visible,
+.adm-del:focus-visible {
+    outline: 2px solid #aac7ff;
+    outline-offset: 2px;
+}
+
+.adm-play:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.adm-empty {
+    padding: 22px 0 0;
+    color: #999;
+    font-size: 0.88rem;
+}
+
+.adm-empty[hidden] {
+    display: none;
+}
+
+.adm-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ── the status line ──────────────────────────────────────── */
+.adm-status {
+    min-height: 22px;
+    margin-top: 16px;
+    font-size: 0.84rem;
+    color: #8a8a8a;
+}
+
+.adm-status[data-kind="error"] {
+    color: #c0392b;
+}
+
+.adm-foot {
+    margin-top: 28px;
+    font-size: 0.84rem;
+}
+
+.adm-foot a {
+    color: #888;
+    text-decoration: none;
+}
+
+.adm-foot a:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .adm-head {
+        padding-top: 28px;
+    }
+    /* the codec column is the first thing to go: at this width
+       it says nothing an operator needs, and the two buttons
+       matter more than it does */
+    .adm-table th:nth-child(3),
+    .adm-table td:nth-child(3) {
+        display: none;
+    }
+    .adm-table th:last-child,
+    .adm-table td:last-child {
+        width: 132px;
+    }
+    .adm-table td {
+        padding: 10px 12px;
+    }
+    .adm-play,
+    .adm-del {
+        padding: 0 10px;
+    }
+    .adm-player .vn {
+        --w: 300px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adm-go,
+    .adm-btn,
+    .adm-play,
+    .adm-del,
+    .adm-table tbody tr {
+        transition: none;
+    }
+}

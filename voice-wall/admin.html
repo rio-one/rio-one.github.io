@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理 | 声音留言墙</title>
+    <!-- nothing links here; and if a crawler finds it, it still
+         has no way past the gate -->
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="voice-note.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <main class="adm">
+        <header class="adm-head">
+            <h1>声音留言墙 · 管理</h1>
+            <p>这里能删别人的留言。删除由服务端校验口令，页面本身不持有任何权限。</p>
+        </header>
+
+        <!-- ── the gate ─────────────────────────────────────── -->
+        <section class="adm-gate" id="gate">
+            <form class="adm-form" id="gate-form" autocomplete="off">
+                <input class="adm-key" id="key" type="password" placeholder="站长口令"
+                       aria-label="站长口令" spellcheck="false" autocomplete="current-password">
+                <button class="adm-go" type="submit">进入</button>
+            </form>
+        </section>
+
+        <!-- ── the panel ────────────────────────────────────── -->
+        <section class="adm-panel" id="panel" hidden>
+            <div class="adm-bar">
+                <span class="adm-count" id="count">正在读…</span>
+                <div class="adm-acts">
+                    <button class="adm-btn" id="refresh" type="button">刷新</button>
+                    <button class="adm-btn adm-btn-danger" id="purge" type="button">清空全部</button>
+                    <button class="adm-btn" id="lock" type="button">锁上</button>
+                </div>
+            </div>
+
+            <div class="adm-player" id="player" aria-label="试听"></div>
+
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th scope="col">时间</th>
+                        <th scope="col">时长</th>
+                        <th scope="col">格式</th>
+                        <th scope="col"><span class="adm-sr">操作</span></th>
+                    </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+
+            <p class="adm-empty" id="empty" hidden>墙上现在是空的。</p>
+        </section>
+
+        <p class="adm-status" id="status" role="status" aria-live="polite"></p>
+
+        <footer class="adm-foot">
+            <a href="./">← 回到留言墙</a>
+        </footer>
+    </main>
+
+    <script src="sdk/workbuddy-cloud.js"></script>
+    <script src="VoiceNote.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -31,7 +31,10 @@
         </footer>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+    <!-- the SDK is served from this site, not a CDN: jsdelivr is
+         unreliable on mainland mobile networks, and a page whose
+         first script never arrives can do nothing at all -->
+    <script src="sdk/workbuddy-cloud.js"></script>
     <script src="VoiceNote.js"></script>
     <script src="app.js"></script>
 </body>
