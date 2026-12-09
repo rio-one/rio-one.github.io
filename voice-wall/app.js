@@ -360,17 +360,15 @@
     }
   }
 
+  /* the moment a note was left, spelled out. A wall is read weeks
+     later, and "3 分钟前" has stopped meaning anything by then —
+     so the date is the date, in 24-hour time. */
   function stamp(iso) {
     var d = new Date(iso);
     if (isNaN(d)) return "";
-    var now = new Date();
-    var diff = (now - d) / 1000;
-    if (diff < 60) return "刚刚";
-    if (diff < 3600) return Math.floor(diff / 60) + " 分钟前";
-    var sameDay = d.toDateString() === now.toDateString();
-    var hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-    if (sameDay) return "今天 " + hm;
-    return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + hm;
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+      " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
   /* ── 启动 ─────────────────────────────────────────────── */
