@@ -47,6 +47,11 @@
   var micRow = document.getElementById("microw");
   var micPick = document.getElementById("micpick");
   var micWarn = document.getElementById("micwarn");
+  var micHint = document.getElementById("michint");
+
+  /* 有指针精度细的设备 = 电脑。手机和平板报的是 coarse，就算
+     插了外接麦也还是 coarse，不该因为插件而多出这一行。 */
+  var DESKTOP = !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
   var visNote = document.getElementById("visnote");
   var visBtns = Array.prototype.slice.call(document.querySelectorAll(".wall-vis-opt"));
 
@@ -411,19 +416,43 @@
      手机只有一只麦克风，这一行永远不出现。电脑上不同：默认
      输入很可能是「立体声混音」，那东西录的是声卡正在播放的
      声音 —— 录下来的是别的音频，你说的话一个字都不在里面，
-     而且听起来毫无破绽，只有你自己知道刚才说了什么。 */
+     而且听起来毫无破绽，只有你自己知道刚才说了什么。
+
+     这一行在电脑上是一进页面就在的，不等按下录音才冒出来：
+     要换设备的人，往往是在发现「录到的不是我」之后回头看，
+     那时他还没录，不该让他先长按一次才看得见选择器。 */
   function showMic(info) {
     window.VoiceNote.mics().then(function (list) {
-      if (!list || list.length < 2) return;
+      if (!list || !list.length) return;
+      /* 手机：只有真的有好几只可选时才露出来，否则是废话 */
+      if (!DESKTOP && list.length < 2) return;
+
       micRow.hidden = false;
       micPick.replaceChildren();
+      var unnamed = 0;
       list.forEach(function (d, i) {
+        if (!d.label) unnamed++;
         var o = document.createElement("option");
         o.value = d.id;
         o.textContent = d.label || "输入设备 " + (i + 1);
         micPick.appendChild(o);
       });
-      if (info && info.id) micPick.value = info.id;
+
+      /* 还没开过权限时，浏览器只给设备 id，不给名字。这不影响
+         选择（id 是准的），但看不到名字会让人不敢动，所以说明
+         一句：录一次就有了。 */
+      if (unnamed) {
+        micHint.hidden = false;
+        micHint.textContent = "录音一次后显示设备名";
+      } else {
+        micHint.hidden = true;
+      }
+
+      /* 用户上次选过的那只优先，其次是这次真正在用的一只 */
+      var want = info && info.id ? info.id : "";
+      if (!want) { try { want = localStorage.getItem("vn.mic") || ""; } catch (_) {} }
+      if (want && list.some(function (d) { return d.id === want; })) micPick.value = want;
+
       if (info && info.loopback) {
         micWarn.textContent = "这只录的是电脑播放的声音，换一只";
         micWarn.hidden = false;
@@ -465,6 +494,15 @@
       onMic: showMic,
       onError: function (msg) { say(msg, "error"); }
     });
+
+    /* 电脑上一进来就摆好这一行（此时多半还没有设备名）；
+       插拔耳机、换 USB 麦之后，列表会变，跟着重画一次 */
+    if (DESKTOP) showMic(null);
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+      navigator.mediaDevices.addEventListener("devicechange", function () {
+        showMic(null);
+      });
+    }
 
     say("正在读墙…");
     loadWall().then(function () {

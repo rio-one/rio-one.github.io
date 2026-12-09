@@ -37,8 +37,9 @@
                    ring lands on the dark slab, where a pale blue
                    reads clearly */
   --signal: #aac7ff;
-  /* --font-ui     <body> sets Roboto, so the pill speaks it too */
-  --font-ui: 'Roboto', sans-serif;
+  /* --font-ui     <body> sets the stack, so the pill speaks it too */
+  --font-ui: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
 .vn {

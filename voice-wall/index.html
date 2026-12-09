@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>声音留言墙 | 王睿尧</title>
     <meta name="description" content="按住说话，声音留在这里。任何人打开这一页都听得到。">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="voice-note.css">
     <link rel="stylesheet" href="wall.css">
 </head>
@@ -28,11 +27,13 @@
             <p class="wall-vis-note" id="visnote">公开：会出现在下面的墙上，任何访客都能听到。</p>
 
             <p class="wall-status" id="status" role="status" aria-live="polite"></p>
-            <!-- 只有当这台机器有好几只输入时才出现：手机永远只有
-                 一只麦克风，那一行在那里是多余的 -->
+            <!-- 电脑上常驻：默认输入有时是「立体声混音」，必须让人
+                 看得见、换得掉。手机只有一只麦克风，那一行在那里
+                 是废话 -->
             <div class="wall-mic" id="microw" hidden>
                 <label for="micpick">输入</label>
                 <select id="micpick"></select>
+                <span class="wall-michint" id="michint" hidden></span>
                 <span class="wall-micwarn" id="micwarn" hidden></span>
             </div>
         </section>
