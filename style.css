@@ -170,27 +170,154 @@ a:hover {
     line-height: 1.8;
 }
 
-/* ===== 行路图片网格 ===== */
-.travel-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    margin: 16px 0 24px 0;
-}
+/* ══ Carousel ═══════════════════════════════════════════════
+   A ring of cards that drift at rest, give under the pointer,
+   and can be thrown. Three motions on three nested elements,
+   one transform each — see the note in components/Carousel.js
+   for why they cannot share a node.
 
-.travel-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
+   ── THE TOKENS ────────────────────────────────────────────
+   The CSS below is Bencho's and reads five custom properties it
+   never defines. They are mapped to what this site already uses
+   for the same job, and scoped to `.car` rather than `:root` so
+   nothing of Bencho's leaks into the rest of the page:
 
-.travel-col img {
+     --bg         → #ffffff   the section's own ground
+     --ink-rgb    → 51, 51, 51   body colour #333, three bare
+                    numbers because the CSS builds rgba() from it
+     --font-ui    → 'Roboto'  the body font set on <body>
+     --lift       → the drift's amplitude, written per card by
+     --sway         the component; the values here are only what
+                    the keyframes fall back to before it runs
+
+   `--shadow-rgb` is a sixth token the component's card shadow
+   reads; the site's own shadows are black at low alpha, so it
+   maps to 0, 0, 0. */
+.car {
+    --bg: #ffffff;
+    --ink-rgb: 51, 51, 51;
+    --shadow-rgb: 0, 0, 0;
+    --font-ui: 'Roboto', sans-serif;
+    --lift: 2.4px;
+    --sway: 0.21deg;
+    position: relative;
     width: 100%;
-    height: auto;
-    border-radius: 8px;
+    max-width: 1100px;
+    margin: 18px auto 10px;
+    font-family: var(--font-ui);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ── the frame is only a frame ─────────────────────────────
+   No background, no clip, no mask. This was a box that cut the
+   cards at its edges, and before that a mask that faded them
+   out there, and both were answers to the question of what
+   happens to a card when it runs out of block. The cards are on
+   a ring now and never reach an edge, so the question is gone
+   and so is everything that was answering it. */
+.car[data-mode="ring"] {
+    overflow: visible;
+}
+
+/* ── the strip ─────────────────────────────────────────────
+   Narrow screens get a row instead of a ring; a row DOES have
+   edges, so this is the one mode that clips. */
+.car[data-mode="strip"] {
+    overflow: hidden;
+}
+
+.car-track {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.car-track[data-held="true"] {
+    cursor: grabbing;
+}
+
+.car-track:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(var(--ink-rgb), 0.4);
+}
+
+/* the slot holds WHERE on the ring and the card's own resting
+   ANGLE, written per frame by the component — so it carries no
+   transition of its own, or the easing and the drag would
+   re-interpolate against each other and what you would see is
+   the transition rather than the finger */
+.car-slot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: center;
+    will-change: transform;
+}
+
+/* ── the drift ──────────────────────────────────────────────
+   Keyframes rather than a loop: a rAF per card would be a
+   permanent loop for motion nobody is watching, and a page
+   holding several of these blocks would run a dozen. This runs
+   on the compositor and pauses itself when the tab hides. The
+   period is set per card and deliberately does not divide into
+   its neighbours' — that is what stops the row breathing in
+   unison.
+
+   The perspective lives HERE, not on the track: on the track a
+   card at the edge of the row would tilt toward the middle of
+   the stage rather than toward the finger on it. Each card is
+   its own object being touched and wants its own vanishing
+   point. */
+.car-float {
+    width: 100%;
+    height: 100%;
+    perspective: 760px;
+    animation: car-bob 5s ease-in-out infinite;
+}
+
+.car-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    /* ── ONE SHADOW, AND IT DOES NOT MOVE ──────────────────
+       It tightened as the card sank, which is the honest
+       physics, and on eleven cards it was eleven shadows
+       resizing as the pointer crossed them — the ring
+       flickering rather than one card being touched. The dent
+       and the rim say the card went back; the shadow only has
+       to say it is off the ground. */
+    box-shadow: 0 12px 28px -10px rgba(var(--shadow-rgb), 0.28);
+    /* no transition: the tilt is sprung in the component, and a
+       transition on top would be a second opinion about how this
+       card settles */
+}
+
+.car-sheen {
+    position: absolute;
+    inset: 0;
     display: block;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .car-float {
+        animation: none;
+    }
+}
+
+@keyframes car-bob {
+    0%, 100% {
+        transform: translateY(calc(var(--lift, 4px) * -1)) rotate(calc(var(--sway, 1deg) * -1));
+    }
+    50% {
+        transform: translateY(var(--lift, 4px)) rotate(var(--sway, 1deg));
+    }
 }
 
 /* ===== 瞬间列表 ===== */
@@ -297,20 +424,6 @@ footer {
         max-width: 100%;
     }
 
-    .travel-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .travel-col {
-        flex-direction: row;
-        gap: 12px;
-    }
-
-    .travel-col img {
-        width: 50%;
-    }
-
     #music-player audio {
         max-width: 100%;
     }
@@ -330,15 +443,6 @@ footer {
     nav ul li {
         margin: 0 6px;
         font-size: 0.8rem;
-    }
-
-    .travel-col {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .travel-col img {
-        width: 100%;
     }
 
     .belief-card p {
