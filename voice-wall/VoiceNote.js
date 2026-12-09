@@ -46,6 +46,85 @@
   const MIN_MS = 500;
   const MAX_MS = 30000;
 
+  /* ── 选哪一只麦克风 ─────────────────────────────────────────
+     默认输入不一定是麦克风。Windows 上很常见把「立体声混音」
+     （Stereo Mix）留作默认录音设备，那个设备录的是电脑自己正在
+     播放的声音 —— 于是录下来的是「别的音频」，而你说的话根本
+     不在里面。手机只有一只麦克风，所以那边从来不会出这种事。
+
+     这里不改系统默认值（改不了，也不该改），只是在开完权限、
+     拿到设备名之后看一眼：名字像回环设备，就换成名单里第一只
+     像麦克风的。手动选过的记在 localStorage，优先于这套猜测。 */
+  const KEY_MIC = "vn.mic";
+  const LOOPBACK = /立体声混音|stereo\s*mix|what\s*u\s*hear|loopback|monitor|混音|virtual|cable|aggregate|speaker|扬声器/i;
+  const MICLIKE = /麦克风|microphone|mic\b|headset|耳机|array|内置/i;
+
+  function savedMic() {
+    try { return localStorage.getItem(KEY_MIC) || ""; } catch (_) { return ""; }
+  }
+
+  async function micList() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
+    try {
+      const all = await navigator.mediaDevices.enumerateDevices();
+      return all
+        .filter((d) => d.kind === "audioinput")
+        .map((d) => ({ id: d.deviceId, label: d.label || "" }));
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /* 先按默认开门 —— 没有授权时设备名是空的，没法判断是谁 ——
+     拿到轨道之后再决定要不要换。换失败就退回默认：不能因为
+     挑设备，让录音整个用不了。 */
+  async function openMic(want) {
+    const md = navigator.mediaDevices;
+    /* the three processing flags are what a voice note wants:
+       steady level, no room rumble, no fan noise */
+    const base = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+    let stream = await md.getUserMedia({ audio: base });
+    const list = await micList();
+    const track = stream.getAudioTracks()[0];
+    const id = (track && track.getSettings && track.getSettings().deviceId) || "";
+    const got = (track && track.label) || (list.find((d) => d.id === id) || {}).label || "";
+
+    let target = want || savedMic();
+    /* 记下的那只可能来自另一台机器（同一域名下 localStorage 是
+       共用的）：手机上没有它，就别拿一个不存在的 id 去试 */
+    if (target && list.length && !list.some((d) => d.id === target)) target = "";
+    if (!target && LOOPBACK.test(got)) {
+      const alt = list.find((d) => !LOOPBACK.test(d.label) && MICLIKE.test(d.label))
+        || list.find((d) => !LOOPBACK.test(d.label));
+      if (alt) target = alt.id;
+    }
+    if (target && target !== id) {
+      try { if (track) track.stop(); } catch (_) {}
+      try {
+        stream = await md.getUserMedia({
+          audio: Object.assign({}, base, { deviceId: { exact: target } }),
+        });
+      } catch (_) {
+        stream = await md.getUserMedia({ audio: base });
+      }
+    }
+    return stream;
+  }
+
+  function micInfo(stream) {
+    const track = stream && stream.getAudioTracks()[0];
+    const label = (track && track.label) || "";
+    const id = (track && track.getSettings && track.getSettings().deviceId) || "";
+    return { id, label, loopback: LOOPBACK.test(label) };
+  }
+
+  function useMic(id) {
+    try {
+      if (id) localStorage.setItem(KEY_MIC, id);
+      else localStorage.removeItem(KEY_MIC);
+    } catch (_) {}
+  }
+
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* speech, roughly: syllables inside phrases, and gaps between */
@@ -436,8 +515,11 @@
         return;
       }
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream = await openMic(o.mic);
         if (ph !== "rec") { stopStream(); return; }
+        /* 页面可以把「这次用的是哪只」显示出来：名字只有授权
+           之后才拿得到，所以这是最早能算准的一刻 */
+        if (o.onMic) o.onMic(micInfo(stream));
         const mime = pickMime();
         /* 32 kbps mono is plenty for a voice note and keeps a full
            30 seconds near 120 KB — the row has to carry it */
@@ -499,7 +581,14 @@
       prog = 0;
       pull = 0;
       go("clip");
-      if (o.onRecord) o.onRecord({ blob, ms: Math.round(ms), levels: clip.levels, mime: blob ? blob.type : "" });
+      if (o.onRecord) {
+        o.onRecord({
+          blob,
+          ms: Math.round(ms),
+          levels: clip.levels,
+          mime: blob ? blob.type : "",
+        });
+      }
     };
 
     const end = (cancel) => {
@@ -663,5 +752,17 @@
     };
   }
 
-  window.VoiceNote = { mount, resample, fmt, XMark, PlayMark };
+  window.VoiceNote = {
+    mount,
+    resample,
+    fmt,
+    XMark,
+    PlayMark,
+    /* 让页面能列出输入设备、指定一只、以及知道刚才用的是谁。
+       不列这台机器上有什么，就无从解释「为什么录到的不是我在
+       说话」。 */
+    mics: micList,
+    useMic,
+    micInfo,
+  };
 })();

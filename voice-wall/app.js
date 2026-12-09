@@ -44,6 +44,14 @@
   var listEl = document.getElementById("list");
   var emptyEl = document.getElementById("empty");
   var statusEl = document.getElementById("status");
+  var micRow = document.getElementById("microw");
+  var micPick = document.getElementById("micpick");
+  var micWarn = document.getElementById("micwarn");
+  var visNote = document.getElementById("visnote");
+  var visBtns = Array.prototype.slice.call(document.querySelectorAll(".wall-vis-opt"));
+
+  /* 这条留言给谁听。默认公开，记在本地，下次回来还是上次选的那个 */
+  var vis = "public";
 
   var cloud = null;
   var playingAudio = null;
@@ -106,6 +114,26 @@
     });
   }
 
+  /* ── 给谁听 ─────────────────────────────────────────────
+     公开的进了墙，任何人打开这一页都能听到；「只给我看」的
+     连墙上的列表都进不去 —— 数据库的行级策略只放 visibility
+     = 'public' 出去，私密的那几行只有站长带着口令、通过服务端
+     函数才读得到。前端这点改不了一个字。 */
+  function setVis(v) {
+    vis = v === "owner" ? "owner" : "public";
+    visBtns.forEach(function (b) {
+      b.setAttribute("aria-checked", b.dataset.vis === vis ? "true" : "false");
+    });
+    visNote.textContent = vis === "owner"
+      ? "只给我看：不会出现在墙上，只有站长在后台听得到。"
+      : "公开：会出现在下面的墙上，任何访客都能听到。";
+    try { localStorage.setItem("vw.vis", vis); } catch (_) {}
+  }
+
+  visBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setVis(b.dataset.vis); });
+  });
+
   /* ── 上传一条 ─────────────────────────────────────────── */
   async function publish(clip) {
     if (!clip || !clip.blob) return;
@@ -119,22 +147,30 @@
       var bars = window.VoiceNote.resample(clip.levels, BARS).map(function (v) {
         return Math.round(Math.min(1, v) * 1000) / 1000;
       });
-      var res = await cloud.database
-        .from(TABLE)
-        .insert({
-          ms: clip.ms,
-          mime: clip.mime || "audio/webm",
-          bars: bars,
-          audio: src,
-          delete_token: token()
-        })
-        .select("id");
+      var payload = {
+        ms: clip.ms,
+        mime: clip.mime || "audio/webm",
+        bars: bars,
+        audio: src,
+        visibility: vis,
+        delete_token: token()
+      };
+
+      /* 公开的要把 id 拿回来，才能在本机记住「这条是我的」，
+         于是墙上那条会出现 × ；
+         私密的不能带 RETURNING —— 数据库会拿同一条行级策略去校验
+         刚写进去的行，而这条恰好被策略挡在外面，INSERT ... RETURNING
+         就会报「违反行级策略」。它本来也不上墙，不取 id 正好。 */
+      var q = cloud.database.from(TABLE).insert(payload);
+      var res = vis === "owner" ? await q : await q.select("id");
       if (res.error) {
         say(why(res.error), "error");
         return;
       }
       if (res.data && res.data[0] && res.data[0].id != null) remember(res.data[0].id);
-      say("已经上墙了，别人现在就能听到");
+      say(vis === "owner"
+        ? "已经交给站长了，只有他能听到"
+        : "已经上墙了，别人现在就能听到");
       /* the note lives on the wall now; put the pill back to
          "hold to record" so the next one has somewhere to go */
       if (recorder) recorder.reset();
@@ -371,6 +407,40 @@
       " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
+  /* ── 输入设备 ───────────────────────────────────────────
+     手机只有一只麦克风，这一行永远不出现。电脑上不同：默认
+     输入很可能是「立体声混音」，那东西录的是声卡正在播放的
+     声音 —— 录下来的是别的音频，你说的话一个字都不在里面，
+     而且听起来毫无破绽，只有你自己知道刚才说了什么。 */
+  function showMic(info) {
+    window.VoiceNote.mics().then(function (list) {
+      if (!list || list.length < 2) return;
+      micRow.hidden = false;
+      micPick.replaceChildren();
+      list.forEach(function (d, i) {
+        var o = document.createElement("option");
+        o.value = d.id;
+        o.textContent = d.label || "输入设备 " + (i + 1);
+        micPick.appendChild(o);
+      });
+      if (info && info.id) micPick.value = info.id;
+      if (info && info.loopback) {
+        micWarn.textContent = "这只录的是电脑播放的声音，换一只";
+        micWarn.hidden = false;
+      } else {
+        micWarn.hidden = true;
+      }
+    });
+  }
+
+  micPick.addEventListener("change", function () {
+    /* 下一段录音才生效：已经开着的轨道不能改指向，浏览器必须
+       重新给一条，而那要等下一次按下 */
+    window.VoiceNote.useMic(micPick.value);
+    micWarn.hidden = true;
+    say("下一段会用这只输入");
+  });
+
   /* ── 启动 ─────────────────────────────────────────────── */
   function boot() {
     if (!window.WorkBuddyCloud || !window.WorkBuddyCloud.createWorkBuddyCloud) {
@@ -384,9 +454,15 @@
       return;
     }
 
+    var savedVis = null;
+    try { savedVis = localStorage.getItem("vw.vis"); } catch (_) {}
+    setVis(savedVis || "public");
+
     recorder = window.VoiceNote.mount(recEl, {
       idleLabel: "按住说话",
       onRecord: publish,
+      /* 按下那一刻就知道拿到的是哪只设备，比录完再发现要早 */
+      onMic: showMic,
       onError: function (msg) { say(msg, "error"); }
     });
 

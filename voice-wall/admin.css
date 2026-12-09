@@ -251,10 +251,16 @@ body {
 }
 
 .adm-table td.len,
-.adm-table td.kind {
+.adm-table td.kind,
+.adm-table td.vis {
     color: #888;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+/* 公开 / 私密是这个列表里最该一眼看清的一列，所以压深一档 */
+.adm-table td.vis {
+    color: #555;
 }
 
 .adm-play,
@@ -353,9 +359,10 @@ body {
     }
     /* the codec column is the first thing to go: at this width
        it says nothing an operator needs, and the two buttons
-       matter more than it does */
-    .adm-table th:nth-child(3),
-    .adm-table td:nth-child(3) {
+       matter more than it does. The voice stays — it is the
+       quickest way to tell one note from another. */
+    .adm-table th:nth-child(4),
+    .adm-table td:nth-child(4) {
         display: none;
     }
     .adm-table th:last-child,

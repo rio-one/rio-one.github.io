@@ -26,7 +26,8 @@
     publishableKey: "wbpk_Hhp0NQH6fU94liy210EirQ_j0w0Wt1O7en2LaODwFcgURXzqQgMFoVq"
   };
 
-  var TABLE = "voice_notes";
+  /* 这个页面不再直接读表：列表与音频都经过带口令的服务端函数，
+     所以表名也从这里消失了 */
   /* more bars than a wall pill: this is the only place you can
      hear the thing properly, so the shape should read */
   var BARS = 48;
@@ -193,13 +194,16 @@
   async function ensureAudio(row) {
     if (audio) return audio;
     say("正在取回这段声音…");
-    var res = await cloud.database.from(TABLE).select("audio").eq("id", row.id).maybeSingle();
-    if (res.error || !res.data || !res.data.audio) {
+    /* 一律走带口令的函数，不再从表里读：行级策略只放公开的出去，
+       私密那几行匿名读者根本看不见，站长也一样 —— 他能看，是因为
+       他递了口令 */
+    var res = await cloud.database.rpc("admin_audio", { p_id: row.id, p_secret: secret });
+    if (res.error || !res.data) {
       say("这段声音没取回来，刷新再试", "error");
       return null;
     }
     say("");
-    audio = new Audio(res.data.audio);
+    audio = new Audio(res.data);
     audio.preload = "auto";
     return audio;
   }
@@ -270,11 +274,9 @@
   /* ── 列出全部 ─────────────────────────────────────────── */
   async function load() {
     countEl.textContent = "正在读…";
-    var res = await cloud.database
-      .from(TABLE)
-      .select("id, created_at, ms, mime, bars")
-      .order("created_at", { ascending: false })
-      .limit(200);
+    /* 列表也走函数：私密留言不在任何匿名可见的行里，只有带口令
+       的这一条返回路径能同时拿到公开与私密 */
+    var res = await cloud.database.rpc("admin_notes", { p_secret: secret });
 
     if (res.error) {
       countEl.textContent = "读不出来";
@@ -282,7 +284,11 @@
       return;
     }
 
-    notes = res.data || [];
+    var data = res.data;
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch (_) { data = []; }
+    }
+    notes = Array.isArray(data) ? data : [];
     rowsEl.replaceChildren();
 
     notes.forEach(function (row) {
@@ -303,6 +309,11 @@
          inside it does not change that answer */
       kind.textContent = String(row.mime || "audio").split(";")[0].replace(/^audio\//, "");
 
+      /* 这条是挂在墙上，还是只递给了站长 */
+      var vis = document.createElement("td");
+      vis.className = "vis";
+      vis.textContent = row.visibility === "owner" ? "私密" : "公开";
+
       var acts = document.createElement("td");
 
       var play = document.createElement("button");
@@ -318,7 +329,7 @@
       del.addEventListener("click", function () { remove(row, tr, del); });
 
       acts.append(play, del);
-      tr.append(when, len, kind, acts);
+      tr.append(when, len, vis, kind, acts);
 
       /* the whole row is a target for the player, the buttons
          are the two things you might mean instead */

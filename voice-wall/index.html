@@ -13,17 +13,44 @@
     <main class="wall">
         <header class="wall-head">
             <h1>声音留言墙</h1>
-            <p>按住说话，松手就留在这里。你留下的声音，别人打开这一页就能听到。</p>
+            <p>按住说话，松手就留在这里。公开的，谁打开这一页都听得到；只给我看的，只有我本人听得到。</p>
         </header>
 
         <section class="wall-rec" aria-label="录音">
             <div id="rec"></div>
+
+            <!-- 说完这句话，只有两种去处：挂在墙上给所有人听，
+                 或者只递给站长。没有第三种。 -->
+            <div class="wall-vis" role="radiogroup" aria-label="谁能听到这条留言">
+                <button type="button" class="wall-vis-opt" role="radio" data-vis="public" aria-checked="true">公开留言</button>
+                <button type="button" class="wall-vis-opt" role="radio" data-vis="owner" aria-checked="false">只给我看</button>
+            </div>
+            <p class="wall-vis-note" id="visnote">公开：会出现在下面的墙上，任何访客都能听到。</p>
+
             <p class="wall-status" id="status" role="status" aria-live="polite"></p>
+            <!-- 只有当这台机器有好几只输入时才出现：手机永远只有
+                 一只麦克风，那一行在那里是多余的 -->
+            <div class="wall-mic" id="microw" hidden>
+                <label for="micpick">输入</label>
+                <select id="micpick"></select>
+                <span class="wall-micwarn" id="micwarn" hidden></span>
+            </div>
         </section>
 
         <section class="wall-board" aria-label="留言">
             <p class="wall-empty" id="empty">还没有人说话，你是第一个。</p>
             <div class="wall-grid" id="list"></div>
+        </section>
+
+        <section class="wall-terms" aria-label="关于你的声音">
+            <h2>关于你的声音</h2>
+            <ul>
+                <li><strong>它去哪里。</strong>「公开留言」会出现在上面，任何访客都能听到；「只给我看」不上墙，只有站长在后台听得到。</li>
+                <li><strong>不做什么。</strong>不用于任何商业用途，不做 AI 训练、声音克隆或模仿，不转给第三方，也不做身份识别与声纹比对。</li>
+                <li><strong>法律上它是什么。</strong>《民法典》第一千零二十三条规定，自然人的声音参照肖像权保护；声音同时是《个人信息保护法》下的个人信息。所以请只录你自己的声音——要替别人留言，先征得本人同意；未满十四周岁请不要录制。</li>
+                <li><strong>怎么撤回。</strong>在同一条留言旁点 × 即可删除（限录制时用的那个浏览器），或直接告诉站长，由他删掉。</li>
+            </ul>
+            <p class="wall-terms-fine">按下录音，即表示你已阅读并同意以上说明。</p>
         </section>
 
         <footer class="wall-foot">
