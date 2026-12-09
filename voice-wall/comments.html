@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言</title>
+    <!-- 这一页只在主站的 iframe 里出现；单独打开也能用，只是没有
+         外面那层卡片的背景 -->
+    <meta name="robots" content="noindex, follow">
+    <link rel="stylesheet" href="comments.css">
+</head>
+<body>
+    <!-- 留言板的内容全在 .cm 里；页面本身不画卡片，卡片是主站的 -->
+    <div class="cm">
+        <form class="cm-form" id="form" novalidate>
+            <div class="cm-top">
+                <label class="cm-sr" for="name" hidden>称呼</label>
+                <input class="cm-name" id="name" type="text" maxlength="24"
+                    placeholder="怎么称呼你（可以不填）" autocomplete="nickname">
+            </div>
+            <label class="cm-sr" for="body" hidden>留言内容</label>
+            <textarea class="cm-body" id="body" maxlength="800" rows="3"
+                placeholder="说点什么…（Ctrl + Enter 发送）"></textarea>
+            <div class="cm-foot">
+                <span class="cm-count" id="count">0 / 800</span>
+                <span class="cm-msg" id="msg" role="status" aria-live="polite"></span>
+                <button class="cm-send" id="send" type="submit">留下</button>
+            </div>
+        </form>
+
+        <div class="cm-list" id="list"></div>
+        <p class="cm-empty" id="empty" hidden>还没有人说话，你可以是第一个。</p>
+    </div>
+
+    <script src="sdk/workbuddy-cloud.js"></script>
+    <script src="comments.js"></script>
+</body>
+</html>

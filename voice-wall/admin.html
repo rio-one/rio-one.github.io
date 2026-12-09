@@ -13,7 +13,7 @@
 <body>
     <main class="adm">
         <header class="adm-head">
-            <h1>声音留言墙 · 管理</h1>
+            <h1>留言墙 · 管理</h1>
             <p>这里能删别人的留言。删除由服务端校验口令，页面本身不持有任何权限。</p>
         </header>
 
@@ -53,6 +53,34 @@
             </table>
 
             <p class="adm-empty" id="empty" hidden>墙上现在是空的。</p>
+        </section>
+
+        <!-- ── 文字留言 ───────────────────────────────────────
+             文字是全部公开的，这一块不需要走后门读；但它只是
+             贴在主站留言板里的，站长不开这一页就看不见。删除
+             和声音走同一个校验：站长口令。 -->
+        <section class="adm-panel" id="tpanel" hidden>
+            <div class="adm-bar">
+                <span class="adm-count" id="tcount">正在读…</span>
+                <div class="adm-acts">
+                    <button class="adm-btn" id="trefresh" type="button">刷新</button>
+                </div>
+            </div>
+
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th scope="col">时间</th>
+                        <th scope="col">谁</th>
+                        <th scope="col">内容</th>
+                        <th scope="col">类型</th>
+                        <th scope="col"><span class="adm-sr">操作</span></th>
+                    </tr>
+                </thead>
+                <tbody id="trows"></tbody>
+            </table>
+
+            <p class="adm-empty" id="tempty" hidden>还没有文字留言。</p>
         </section>
 
         <p class="adm-status" id="status" role="status" aria-live="polite"></p>

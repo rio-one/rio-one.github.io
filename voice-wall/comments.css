@@ -1,0 +1,339 @@
+/* ══ 评论区块 — 主题站里那块留言板 ═════════════════════════
+   这一页不在主站域名下：云端只认它自己那个 Origin（精确匹配），
+   主站直接调会被 403。所以它作为 iframe 被嵌进主站的 #guestbook，
+   body 透明、没有自己的卡片和阴影，看起来就是主站卡片里的一段。
+
+   楼层只有两层：顶层留言 + 挂在任何一条下面的回复。回复的回复
+   仍然挂在同一个顶层下面，只是标一句「回复 @谁」—— 不往深处
+   递归，是因为留言板不是论坛，第三层开始就没人看得懂了。 */
+
+/* ── 底色 ─────────────────────────────────────────────── */
+/* 透明是关键：iframe 里的 html/body 一旦有底色，就会在主站的
+   白色卡片里切出一块方块 */
+html,
+body {
+    background: transparent;
+}
+
+/* 主站有 `* { box-sizing: border-box }`，但这条规则不会穿过 iframe
+   的边界传进来 —— 少了它，width: 100% 的输入框加上内边距就会把
+   自己撑出横向滚动条 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* 主站把内容限制在一栏里；这里跟着同样的呼吸感，但不设最大宽度
+   ——宽度由外面那个 iframe 决定 */
+.cm {
+    padding: 2px 0 0;
+}
+
+/* 单独打开这一页时（没有 iframe 包着），没人给它留边距，自己补上 */
+body.cm-alone {
+    padding: 18px 16px 24px;
+}
+
+/* ── 写一条 ───────────────────────────────────────────── */
+.cm-form {
+    margin-bottom: 6px;
+}
+
+.cm-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.cm-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 260px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #e4e4e4;
+    border-radius: 9px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.cm-body {
+    display: block;
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1px solid #e4e4e4;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.cm-name::placeholder,
+.cm-body::placeholder {
+    color: #b0b0b0;
+}
+
+.cm-name:focus-visible,
+.cm-body:focus-visible {
+    outline: 2px solid #aac7ff;
+    outline-offset: 1px;
+    border-color: #aac7ff;
+}
+
+.cm-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 8px;
+}
+
+/* 状态文字可能在窄屏上很长（「这会儿写的人有点多…」），让它自己
+   换行，别把按钮挤出屏幕 */
+.cm-msg {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.85rem;
+    color: #8a8a8a;
+}
+
+.cm-count {
+    font-size: 0.78rem;
+    color: #b0b0b0;
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-count[data-full="true"] {
+    color: #c0392b;
+}
+
+.cm-send {
+    margin-left: auto;
+    flex: 0 0 auto;
+    padding: 8px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: #333;
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cm-send:hover {
+    background: #4a4a4a;
+    color: #aac7ff;
+}
+
+.cm-send:disabled {
+    background: #cfcfcf;
+    color: #fff;
+    cursor: default;
+}
+
+/* 状态文字的错误态；位置与字号在 .cm-foot 下面那条里定 */
+.cm-msg[data-kind="error"] {
+    color: #c0392b;
+}
+
+/* ── 一条 ─────────────────────────────────────────────── */
+.cm-list {
+    margin-top: 18px;
+    border-top: 1px solid #ededed;
+}
+
+.cm-item {
+    padding: 14px 0 2px;
+    border-bottom: 1px solid #ededed;
+}
+
+.cm-item:last-child {
+    border-bottom: 0;
+}
+
+.cm-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #8a8a8a;
+}
+
+.cm-who {
+    color: #333;
+    font-weight: 500;
+}
+
+.cm-when {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 操作按钮：平时安静，鼠标放上去才显出来，不跟正文抢注意力 */
+.cm-act {
+    margin-left: auto;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #b0b0b0;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: color 0.2s, opacity 0.2s, background-color 0.2s;
+}
+
+.cm-act:hover {
+    color: #333;
+    opacity: 1;
+    background: #f2f2f2;
+}
+
+.cm-act + .cm-act {
+    margin-left: 0;
+}
+
+.cm-text {
+    margin: 6px 0 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ── 回复 ─────────────────────────────────────────────── */
+.cm-replies {
+    margin: 6px 0 10px 14px;
+    padding-left: 14px;
+    border-left: 2px solid #ededed;
+}
+
+.cm-reply {
+    padding: 8px 0;
+}
+
+.cm-reply .cm-text {
+    margin: 4px 0 2px;
+    font-size: 0.94rem;
+    color: #444;
+}
+
+.cm-reply .cm-head {
+    font-size: 0.82rem;
+}
+
+.cm-at {
+    color: #6b7280;
+}
+
+/* 回复框：贴在要回的那条下面，不跳走 */
+.cm-box {
+    margin: 4px 0 10px;
+    padding: 10px;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.cm-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 10px;
+    border: 1px solid #e4e4e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.cm-box textarea:focus-visible {
+    outline: 2px solid #aac7ff;
+    outline-offset: 1px;
+    border-color: #aac7ff;
+}
+
+.cm-box-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cm-mini {
+    padding: 5px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #333;
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.cm-mini:hover {
+    background: #4a4a4a;
+    color: #aac7ff;
+}
+
+.cm-quiet {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #8a8a8a;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.cm-quiet:hover {
+    color: #333;
+}
+
+/* ── 空 / 加载 ─────────────────────────────────────────── */
+.cm-empty {
+    margin: 20px 0 4px;
+    color: #b0b0b0;
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+/* ── 窄屏 ─────────────────────────────────────────────── */
+@media (max-width: 560px) {
+    .cm-name {
+        max-width: none;
+    }
+
+    .cm-head {
+        flex-wrap: wrap;
+        gap: 6px 8px;
+    }
+
+    .cm-replies {
+        margin-left: 6px;
+        padding-left: 10px;
+    }
+}

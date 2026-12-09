@@ -42,6 +42,11 @@
   var rowsEl = document.getElementById("rows");
   var emptyEl = document.getElementById("empty");
   var playerEl = document.getElementById("player");
+  var tpanelEl = document.getElementById("tpanel");
+  var tcountEl = document.getElementById("tcount");
+  var trowsEl = document.getElementById("trows");
+  var temptyEl = document.getElementById("tempty");
+  var trefreshEl = document.getElementById("trefresh");
 
   var cloud = null;
   var secret = "";
@@ -401,13 +406,103 @@
     await load();
   }
 
+  /* ── 文字留言 ─────────────────────────────────────────────
+     和声音不同，文字一律公开，所以这一块不用走后门：直接读表就
+     能拿到全部（行级策略只放公开的，而这里全是公开的）。删还是
+     要口令 —— delete_text_note 会先比站长口令，再比留言者自己
+     的凭证。 */
+  async function loadText() {
+    tcountEl.textContent = "正在读…";
+    var res = await cloud.database
+      .from("text_notes")
+      .select("id, created_at, name, body, parent_id")
+      .order("created_at", { ascending: false })
+      .limit(300);
+
+    if (res.error) {
+      tcountEl.textContent = "读不出来";
+      say(why(res.error), "error");
+      return;
+    }
+
+    var list = res.data || [];
+    trowsEl.replaceChildren();
+
+    list.forEach(function (row) {
+      var tr = document.createElement("tr");
+
+      var when = document.createElement("td");
+      when.className = "when";
+      when.textContent = stamp(row.created_at);
+
+      var who = document.createElement("td");
+      who.className = "who";
+      who.textContent = (row.name || "").trim() || "匿名";
+
+      var body = document.createElement("td");
+      body.className = "body";
+      var inner = document.createElement("div");
+      inner.textContent = row.body || "";
+      inner.title = row.body || "";
+      body.appendChild(inner);
+
+      var kind = document.createElement("td");
+      kind.className = "vis";
+      kind.textContent = row.parent_id ? "回复" : "留言";
+
+      var acts = document.createElement("td");
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "adm-del";
+      del.textContent = "删除";
+      del.addEventListener("click", function () { removeText(row, tr, del); });
+      acts.appendChild(del);
+
+      tr.append(when, who, body, kind, acts);
+      trowsEl.appendChild(tr);
+    });
+
+    tcountEl.textContent = list.length ? list.length + " 条" : "0 条";
+    temptyEl.hidden = list.length > 0;
+  }
+
+  async function removeText(row, tr, btn) {
+    var head = (row.body || "").slice(0, 20);
+    if (!confirm("删掉这条文字留言？\n\n" + head + (row.body.length > 20 ? "…" : "") +
+      (row.parent_id ? "" : "\n\n（挂在这条下面的回复会一起删掉）"))) return;
+
+    btn.disabled = true;
+    btn.textContent = "删…";
+    say("正在删…");
+
+    var res = await cloud.database.rpc("delete_text_note", { p_id: row.id, p_secret: secret });
+    if (res.error) {
+      say(why(res.error), "error");
+      btn.disabled = false;
+      btn.textContent = "删除";
+      return;
+    }
+
+    if (res.data === true) {
+      say("删掉了");
+      await loadText();
+      return;
+    }
+
+    say("口令对不上，什么都没删", "error");
+    btn.disabled = false;
+    btn.textContent = "删除";
+  }
+
   /* ── 门 ───────────────────────────────────────────────── */
   function open(k) {
     secret = k;
     try { sessionStorage.setItem(KEY, k); } catch (_) {}
     gateEl.hidden = true;
     panelEl.hidden = false;
+    tpanelEl.hidden = false;
     load();
+    loadText();
   }
 
   function lock() {
@@ -416,7 +511,9 @@
     if (current) blank();
     notes = [];
     rowsEl.replaceChildren();
+    trowsEl.replaceChildren();
     panelEl.hidden = true;
+    tpanelEl.hidden = true;
     gateEl.hidden = false;
     keyEl.value = "";
     say("");
@@ -450,6 +547,8 @@
   });
 
   document.getElementById("purge").addEventListener("click", purge);
+
+  trefreshEl.addEventListener("click", function () { loadText(); });
 
   document.getElementById("lock").addEventListener("click", lock);
 

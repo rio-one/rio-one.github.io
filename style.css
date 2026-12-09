@@ -6,7 +6,8 @@
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     background-color: #f4f4f4;
     color: #333;
     line-height: 1.6;
@@ -197,7 +198,8 @@ a:hover {
     --bg: #ffffff;
     --ink-rgb: 51, 51, 51;
     --shadow-rgb: 0, 0, 0;
-    --font-ui: 'Roboto', sans-serif;
+    --font-ui: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     --lift: 2.4px;
     --sway: 0.21deg;
     position: relative;
@@ -362,14 +364,34 @@ a:hover {
     color: #334155;
 }
 
-/* ===== 留言板（Giscus）- 靠左，适中宽度 ===== */
-#guestbook .giscus-wrapper {
+/* ===== 留言板（自建文字墙）- 靠左，适中宽度 =====
+   内容在云服务域名下的一页里，这里只提供一个不会自己滚动的框；
+   高度由里面那页报上来（见 index.html 尾部那段）。 */
+#guestbook .cm-frame {
     max-width: 700px;      /* 限制最大宽度，可根据需要调整 */
     margin: 0;             /* 靠左对齐，不居中 */
-    padding: 0 4px;
 }
 
-/* 声音留言入口：一个 pill 形状的链接，和 Giscus 那行说明区分开 */
+#guestbook .cm-frame iframe {
+    display: block;
+    width: 100%;
+    height: 420px;         /* 里面报高度之前的兜底值 */
+    border: 0;
+    overflow: hidden;
+}
+
+#guestbook .cm-fallback {
+    max-width: 700px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #8a8a8a;
+}
+
+#guestbook .cm-fallback a {
+    color: #6b7280;
+}
+
+/* 声音留言入口：一个 pill 形状的链接，和上面那行说明区分开 */
 #guestbook .voice-link {
     margin: 14px 0 18px;
     font-size: 0.95rem;
@@ -396,18 +418,6 @@ a:hover {
     margin-left: 10px;
     font-size: 0.85rem;
     color: #8a8a8a;
-}
-
-/* Giscus 在移动端自适应 */
-.giscus,
-.giscus-wrapper {
-    width: 100%;
-}
-
-/* Giscus 在移动端自适应 */
-.giscus,
-.giscus-wrapper {
-    width: 100%;
 }
 
 /* ===== 页脚 ===== */
@@ -461,9 +471,8 @@ footer {
         width: 100%;
     }
 
-    #guestbook .giscus-wrapper {
+    #guestbook .cm-frame {
         max-width: 100%;   /* 手机上自动占满，但不会溢出 */
-        padding: 0;
     }
 }
 

@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruiyao Wang 王睿尧 | 个人主页</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- 不再从 fonts.googleapis.com 取 Roboto：国内网络经常拉不到，
+         而且是渲染前的阻塞请求。字体栈里有系统字体兜着，字形不会塌 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -170,40 +171,61 @@
     </section>
 
     <!-- ========== 留言板（Giscus） ========== -->
+    <!-- ========== 留言板 ==========
+         原先这块是 Giscus：要 GitHub 账号才能说话，而 giscus.app 在
+         国内常常连不上。现在换成自己的文字墙 —— 不用登录，写一句
+         就留下；回复挂在被回的那条下面。
+
+         为什么是一层 iframe 而不是直接写在这儿：云服务按精确
+         Origin 校验，只有它自己域名里发出去的请求才被放行，本站
+         （rio-one.github.io）直接调接口会被 403。所以那一页放在云
+         服务域名下，这里只负责把它框进来、并按它报回来的高度撑开。 -->
     <section id="guestbook">
         <h2>💬 留言板</h2>
-        <p>使用 GitHub 账号登录后即可留言，所有留言将存储在此仓库的 Discussions 中</p>
+        <p>不用登录，也不用打字注册，写一句就留在这里。想听见声音，走下面那条。</p>
         <p class="voice-link">
             不想打字？<a href="https://voice-wall-48226.app.workbuddy.host/?sharecode=EFZBLETMSB">按住说一句 →</a>
             <span>声音留在那一页上，别人打开就能听到</span>
         </p>
-        <div class="giscus-wrapper">
-            <div class="giscus"></div>
+        <div class="cm-frame">
+            <iframe id="cmframe" title="留言板"
+                src="https://voice-wall-48226.app.workbuddy.host/comments.html?sharecode=EFZBLETMSB"
+                loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
+        <p class="cm-fallback">
+            留言区没出来？<a href="https://voice-wall-48226.app.workbuddy.host/comments.html?sharecode=EFZBLETMSB" target="_blank" rel="noopener">单独打开这一页 →</a>
+        </p>
     </section>
 
     <footer>
         <p>&copy; 2026 王睿尧。所有权利保留。</p>
     </footer>
 
-    <!-- ========== Giscus 脚本 ========== -->
-    <script src="https://giscus.app/client.js"
-        data-repo="rio-one/rio-one.github.io"
-        data-repo-id="R_kgDOTl3iVA"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOTl3iVM4DCOHJ"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="light"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
-    </script>
-
     <script src="components/Carousel.js"></script>
     <script src="script.js"></script>
+
+    <script>
+        /* 留言板 iframe 的高度由里面那页自己报上来（它内容一变就
+           发一条）。这里只做两件事：认来源、撑高度。来源必须对上，
+           否则任何页面都能把这块拉成 5000px 来搞乱版面。 */
+        (function () {
+            var frame = document.getElementById("cmframe");
+            if (!frame) return;
+            var HERE = "https://voice-wall-48226.app.workbuddy.host";
+            function fit(h) {
+                if (!h || h < 120 || h > 20000) return;
+                frame.style.height = h + "px";
+            }
+            window.addEventListener("message", function (e) {
+                if (e.origin !== HERE) return;
+                var d = e.data;
+                if (!d || d.from !== "vn-comments" || d.type !== "height") return;
+                fit(d.height);
+            });
+            /* 万一那边一直没报（脚本没跑到、被网络挡了），先把高度
+               给一个能看的值，至少漏出「单独打开这一页」的出口 */
+            frame.style.height = "420px";
+        })();
+    </script>
 </body>
 </html>
