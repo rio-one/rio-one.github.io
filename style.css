@@ -89,6 +89,11 @@ body {
     text-decoration: none;
 }
 
+/* 只在窄屏生效的换行：桌面隐藏，≤768px 时显示 */
+.mobile-br {
+    display: none;
+}
+
 .menu-toggle {
     display: none;
     margin-left: auto;
@@ -867,6 +872,12 @@ a:hover {
         font-size: 0.86rem;
         letter-spacing: 0;
     }
+
+    /* 超窄屏：信仰标题两行各自收进一行内 */
+    .belief-head h2 {
+        font-size: 1.68rem;
+        letter-spacing: 0.05em;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1464,6 +1475,10 @@ footer p {
 
     header + section {
         padding-top: 32px;
+    }
+
+    .mobile-br {
+        display: inline;
     }
 
     .belief-head h2 {
