@@ -9,17 +9,24 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- 顶部固定导航条（版式取自 liranmao.github.io/cv-to-homepage 的 editorial 模板：
+         纸底 + 下边 1px 细线，链接右对齐、小号无衬线字；窄屏折叠为「☰ 菜单」） -->
+    <nav class="topnav" aria-label="主导航">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="myLinks">☰ <span>菜单</span></button>
+        <div id="myLinks">
+            <a class="normal" href="#about">关于我</a>
+            <a class="normal" href="#projects">项目</a>
+            <a class="normal" href="#beyond_projects">项目之外</a>
+            <a class="normal" href="#contact">联系方式</a>
+            <a class="normal" href="#guestbook">留言板</a>
+        </div>
+    </nav>
+
+    <!-- 版心：模板 editorial 的 1020px 居中阅读栏，抬头与各板块都在里面 -->
+    <div class="wrapper">
+    <!-- 抬头：模板的报头式大标题（左对齐衬线大字，下方 3px 双线） -->
     <header>
         <h1>Ruiyao Wang 王睿尧</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">关于我</a></li>
-                <li><a href="#projects">项目</a></li>
-                <li><a href="#beyond_projects">项目之外</a></li>
-                <li><a href="#contact">联系方式</a></li>
-                <li><a href="#guestbook">留言板</a></li>
-            </ul>
-        </nav>
     </header>
 
     <!-- ========== 音乐播放器 ========== -->
@@ -35,64 +42,113 @@
         </div>
     </section>
 
-    <!-- ========== 关于我 ========== -->
-    <section id="about">
-        <h2>关于我</h2>
-        <p>你好，我是王睿尧，一名太原理工大学电子信息工程学院智能测控工程专业的在读大三生。欢迎浏览我的个人网页！</p>
+    <!-- ========== 关于我 ==========
+         这里只留一段自述，以后直接改下面 <p class="about-text"> 里的文字即可。 -->
+    <section id="about" class="about">
+        <div class="heading about-heading">
+            <h2 class="about-title">关于我</h2>
+            <span class="section-en">About</span>
+        </div>
+        <p class="about-text">2006 年生于江苏丹阳，现在在太原理工大学读智能测控工程，大三。</p>
     </section>
 
     <!-- ========== 信仰 ========== -->
     <section id="belief">
-        <h2>在这个怀疑的年代，我们依然需要信仰</h2>
-        <div class="belief-cards">
-            <!-- 卡片1：Jame -->
-            <div class="belief-card">
-                <h3>❤️ 上帝 Jame</h3>
-                <img src="pictures/jame_sakura.jpg" alt="Jame">
-                <p>不小心点进比赛直播间，就听到解说：VP具有极强的韧性！<br>
-                   你说作为队长、指挥、狙击手，在赛场上要考虑的太多，<br>
-                   狙击能力这辈子都没机会超越s1mple了，但是<br>
-                   从默默无闻到决赛挑战王朝战队，<br>
-                   从政治制裁到捧起Major奖杯，<br>
-                   从沉沦三线到夺得Blast冠军，<br>
-                   你让我明白一切皆有可能。</p>
+        <div class="belief-panel">
+            <div class="belief-head">
+                <h2>在这个怀疑的年代，我们依然需要信仰</h2>
+                <p class="belief-sign">在失败、逆境与质疑之中，仍然坚韧，仍然不息。我会向你们学习。</p>
             </div>
-            <!-- 卡片2：王力宏 -->
-            <div class="belief-card">
-                <h3>🌟 王力宏 Leehom</h3>
-                <img src="pictures/不可思议专辑封面.png" alt="王力宏">
-                <p>初升高的暑假，<br>
-                   我空降到2008年Sony Ericsson MusicMan世界巡回演唱会。<br>
-                   你如此《不可思议》，<br>
-                   你给我《爱的鼓励》，<br>
-                   你教我《不要害怕》，<br>
-                   你带我《改变自己》，<br>
-                   你让我知道"快乐永远来得及"。</p>
-            </div>
-            <!-- 卡片3：Michael Jackson -->
-            <div class="belief-card">
-                <h3>✨ Michael Jackson</h3>
-                <img src="pictures/MichaelJackson.jpg" alt="Michael Jackson">
-                <p>从小黄人广告的一曲《BAD》认识你，<br>
-                   对事业的执着，<br>
-                   对完美的追求，<br>
-                   谁不知道你每一次舞动背后多少练习，<br>
-                   谁不会敬佩上亿美元的捐款，<br>
-                   流言散尽，传奇不朽，<br>
-                   你永远是我价值观和审美的榜样。</p>
+
+            <div class="belief-list">
+                <!-- 01 · Jame -->
+                <article class="belief-entry">
+                    <figure class="belief-photo">
+                        <img src="pictures/jame_sakura.jpg" alt="Jame 在樱花树下双手比心" loading="lazy">
+                    </figure>
+                    <div class="belief-text">
+                        <p class="belief-role">CS · 队长 / 指挥 / 狙击手</p>
+                        <h3>上帝 Jame <span>Dzhami Ali</span></h3>
+                        <div class="belief-body">
+                            <p>无意间点进一场比赛直播，解说的一句话留住了我：「VP 具有极强的韧性。」</p>
+                            <p>你是队长，是指挥，也是狙击手。赛场上要顾念的太多，狙击的水平或许一辈子也追不上 s1mple——可你从无人问津一路走到决赛，去挑战A队王朝；从制裁与低谷里捧起 Major 奖杯，又经三线沉浮后拿下 Blast 冠军。</p>
+                        </div>
+                        <p class="belief-motto">永远做到最冷静的判断与最合理的选择</p>
+                    </div>
+                </article>
+
+                <!-- 02 · 王力宏 -->
+                <article class="belief-entry">
+                    <figure class="belief-photo">
+                        <img src="pictures/不可思议专辑封面.png" alt="王力宏《不可思议》专辑封面" loading="lazy">
+                    </figure>
+                    <div class="belief-text">
+                        <p class="belief-role">音乐 · 创作与演唱</p>
+                        <h3>王力宏 <span>Leehom Wang</span></h3>
+                        <div class="belief-body">
+                            <p>初升高的那个暑假，我穿越 2008 年 Sony Ericsson MusicMan 世界巡回演唱会。</p>
+                            <p>你那样《不可思议》，你给我《爱的鼓励》，你教我《不要害怕》，你带我《改变自己》</p>
+                        </div>
+                        <p class="belief-motto">快乐永远来得及</p>
+                    </div>
+                </article>
+
+                <!-- 03 · Michael Jackson -->
+                <article class="belief-entry">
+                    <figure class="belief-photo">
+                        <img src="pictures/MichaelJackson.jpg" alt="Michael Jackson 在舞台上" loading="lazy">
+                    </figure>
+                    <div class="belief-text">
+                        <p class="belief-role">流行音乐 · 舞蹈与慈善</p>
+                        <h3>Michael Jackson <span>King of Pop</span></h3>
+                        <div class="belief-body">
+                            <p>认识你，是小时候那支小黄人广告里的一曲《BAD》。</p>
+                            <p>后来才懂得，每一个看似轻盈的舞步背后，是多少次不为人知的练习；也才懂得，上亿美元的捐款背后，是怎样一颗赤诚的心。你永远是我关于价值与审美的榜样。</p>
+                        </div>
+                        <p class="belief-motto">流言散尽，传奇不朽</p>
+                    </div>
+                </article>
             </div>
         </div>
-        <h3 class="belief-footer">浸没在失败、逆境与质疑之中的坚韧与不息，我会向你们学习</h3>
     </section>
 
     <!-- ========== 项目 ========== -->
 
     <section id="projects">
-    <h2>我的项目</h2>
+    <div class="heading">
+        <h2>我的项目</h2>
+        <span class="section-en">Projects</span>
+    </div>
     <p>这里是我参与过的一些项目：</p>
-    <ul>
-        <li>暂无</li>
-    </ul>
+    <div class="project-card">
+        <h3>AnchorDecomp：带实例归属的三维表面锚点</h3>
+        <p class="project-meta">三维重建 · 实例级 SDF · 多视角几何</p>
+        <p>在 DP-Recon 的多通道 SDF 与体渲染框架上，把跨视角匹配转化为带实例归属的三维表面锚点，同时约束表面在哪里、以及属于谁。每个场景使用 10 个标定 RGB 视角，以及实例掩码、单目深度和法线。</p>
+        <ul>
+            <li><strong>带归属的表面锚点</strong>：筛选 RoMa 匹配，检查两视角标签、三角化夹角和重投影误差，过滤实例边界处的点；训练时联合匹配深度、重投影和射线命中权重，并直接把所属分量的 SDF 零水平集拉到锚点处，惩罚其被其他分量占据。</li>
+            <li><strong>背景局部几何与布局</strong>：将多视图位置、法线一致的背景锚点融合成面元，加权约束局部切平面；沿室内主方向拟合有支持的墙面、地面和天花板，并用可靠深度排除落入已观测自由空间的布局采样。</li>
+            <li><strong>实例可见面与遮挡区快照</strong>：在可靠可见面元附近沿法向、切向采样约束实例 SDF；提取近表面点，按深度顺序和实例轮廓筛出遮挡区并记录 SDF 值，此后以软约束限制漂移。</li>
+        </ul>
+        <p><strong>流程</strong>：标定多视角输入 → RoMa 匹配三角化得到带标签的锚点 → 生成一致面元与布局采样 → 多通道 SDF 联合优化（场景 SDF 取各通道最小值）→ 零水平集导出整场景、背景和独立实例网格，并沿用 DP-Recon 的纹理优化。</p>
+    </div>
+    <div class="project-card">
+        <h3>GraspNet：通用物体 6-DoF 抓取位姿检测复现与真机部署</h3>
+        <p class="project-meta">2025.12 – 2026.01　|　方法复现与机械臂工程化部署</p>
+        <ul>
+            <li>复现 GraspNet-1Billion 的点云预处理与位姿预测，将输入替换为深度相机实时点云；完成法奥 FR6 机械臂手眼标定与相机系到基座系的坐标转换。</li>
+            <li>按可达性、碰撞与夹爪开口筛除不可执行位姿，转为关节轨迹下发，打通“点云—位姿—执行”链路。</li>
+            <li>手眼标定重投影误差 &lt; 3 mm；10 类日常物件共 40 次真机抓取成功 37 次，失败集中于薄壁件与反光面。</li>
+        </ul>
+    </div>
+    <div class="project-card">
+        <h3>可穿戴多模态睡眠监测装置</h3>
+        <p class="project-meta">2026.06 – 至今　|　大学生创新训练计划（在研）· 项目成员</p>
+        <ul>
+            <li>针对临床睡眠监测需 20–30 导联、全身布线且依赖技师值守、多数人未实测的现状，参与额部柔性脑电贴、胸部磁吸心电贴、腕部 PPG 与三轴加速度腕带、集中充电盒四模块的结构方案与可行性论证。</li>
+            <li>负责多设备时间同步与断连重传机制；参与实用新型专利申请文本撰写。</li>
+            <li>四路信号链路联调后对齐误差 ≤ 50 ms、整夜数据完整率 ≥ 95%，特征端固化为 232 维，分期模型已进入训练。</li>
+        </ul>
+    </div>
     </section>
 
 <!--
@@ -125,49 +181,213 @@
     <section id="beyond_projects">
         <h2>项目之外</h2>
 
-        <!-- 行路 -->
-        <h3>行路</h3>
+        <!-- 行路（原设计：文字 + 3D 照片转盘）先留在这儿，需要时把注释去掉即可
+             （原注释：由 components/Carousel.js 生成：宽屏是一圈转盘，手机是一行可滑的卡片）
         <p>我曾踏足过的土地：江苏、上海、山东、安徽、重庆、山西、陕西、河北、湖南、北京、天津、浙江</p>
-
-        <!-- 由 components/Carousel.js 生成：宽屏是一圈转盘，手机是一行可滑的卡片 -->
         <div class="travel-carousel" data-carousel aria-label="行路照片"></div>
+        -->
 
-        <!-- 瞬间 -->
-        <h3>瞬间</h3>
+        <!-- 行路：中国旅行地图（白底地图，去过的省份标蓝，点省份看照片记录） -->
+        <div class="heading heading-sub">
+            <h3>行路</h3>
+            <span class="section-en">Travel</span>
+        </div>
+        <p class="tm-intro">去过的 12 个省份都标成了蓝色。点一下地图上的省份，或者点下面的名字，就能看那一站的照片。</p>
+        <div class="tm" id="travel-map">
+            <div class="tm-layout">
+                <div class="tm-map-shell">
+                    <svg class="tm-svg" id="tmSvg" role="img" aria-label="中国旅行地图：去过的省份标成蓝色，点击可查看照片记录">
+                        <title>中国旅行地图</title>
+                        <desc>白底中国地图，去过的省份标成蓝色，点击已去过的省份可以查看照片记录。</desc>
+                    </svg>
+                </div>
+                <aside class="tm-panel" aria-live="polite">
+                    <div class="tm-cover-wrap">
+                        <img class="tm-cover" id="tmCover" src="" alt="">
+                    </div>
+                    <div class="tm-body">
+                        <p class="tm-meta" id="tmMeta"></p>
+                        <h4 class="tm-title" id="tmTitle"></h4>
+                        <p class="tm-note" id="tmNote"></p>
+                        <div class="tm-tags" id="tmTags"></div>
+                        <div class="tm-gallery" id="tmGallery"></div>
+                        <p class="tm-hint" id="tmHint" hidden>这一站的照片先借了别处的占位图，之后会换成自己的。</p>
+                    </div>
+                </aside>
+            </div>
+            <div class="tm-footer">
+                <div class="tm-stats" aria-label="行路统计">
+                    <div><strong id="tmStatProv">0</strong><span>省份</span></div>
+                    <div><strong id="tmStatPhoto">0</strong><span>照片</span></div>
+                    <div><strong id="tmStatNote">0</strong><span>段记录</span></div>
+                </div>
+                <div class="tm-chips" id="tmChips" role="group" aria-label="去过的省份"></div>
+            </div>
+        </div>
+
+        <!-- 瞬间：人物卡片墙（头像＋姓名＋一段引用，版式参考皮普的数字花园）
+             头像位先留空（浅灰圆占位）。以后有照片了，把
+             <span class="moment-avatar" aria-hidden="true"></span>
+             换成 <img class="moment-avatar" src="pictures/avatars/xxx.jpg" alt="某某的照片"> 即可 -->
+        <div class="heading heading-sub">
+            <h3>瞬间</h3>
+            <span class="section-en">Moments</span>
+        </div>
         <p>我知道，人只活几个瞬间</p>
-        <ul class="moment-list">
-            <li>我爸：你岁数已经两位数了。<br>这是我第一次有了一瞬间的思考。</li>
-            <li>下课了，我问何老师（恩师何钦泽，超爱熬夜）要了管柠檬黄。<br>他给了我大大一包，当然他也只有这个规格的。<br>我说为什么我画的没有别人好？<br>时候未到。</li>
-            <li>我常常让老妈右拐，<br>你干嘛，这条路回家最近。要走自己放假走去。</li>
-            <li>如此之巧的“橘子”！（这写不下，先挖个坑）</li>
-            <li>足球课上的神秘黑框眼镜男（同上）</li>
-        </ul>
+        <div class="moment-wall">
+            <figure class="moment-card">
+                <blockquote class="moment-quote">“你岁数已经两位数了。<br>这是我第一次有了一瞬间的思考。”</blockquote>
+                <figcaption class="moment-person">
+                    <span class="moment-avatar" aria-hidden="true"></span>
+                    <span class="moment-name">我爸</span>
+                </figcaption>
+            </figure>
+            <figure class="moment-card">
+                <blockquote class="moment-quote">“下课了，我问何老师（恩师何钦泽，超爱熬夜）要了管柠檬黄。<br>他给了我大大一包，当然他也只有这个规格的。<br>我说为什么我画的没有别人好？<br>时候未到。”</blockquote>
+                <figcaption class="moment-person">
+                    <span class="moment-avatar" aria-hidden="true"></span>
+                    <span class="moment-name">何老师</span>
+                </figcaption>
+            </figure>
+            <figure class="moment-card">
+                <blockquote class="moment-quote">“我常常让老妈右拐，<br>你干嘛，这条路回家最近。要走自己放假走去。”</blockquote>
+                <figcaption class="moment-person">
+                    <span class="moment-avatar" aria-hidden="true"></span>
+                    <span class="moment-name">老妈</span>
+                </figcaption>
+            </figure>
+            <figure class="moment-card">
+                <blockquote class="moment-quote">“如此之巧的‘橘子’！（这写不下，先挖个坑）”</blockquote>
+                <figcaption class="moment-person">
+                    <span class="moment-avatar" aria-hidden="true"></span>
+                    <span class="moment-name">橘子</span>
+                </figcaption>
+            </figure>
+            <figure class="moment-card">
+                <blockquote class="moment-quote">“足球课上的神秘黑框眼镜男（同上）”</blockquote>
+                <figcaption class="moment-person">
+                    <span class="moment-avatar" aria-hidden="true"></span>
+                    <span class="moment-name">黑框眼镜男</span>
+                </figcaption>
+            </figure>
+        </div>
     </section>
 
-    <!-- ========== 联系方式 ========== -->
+    <!-- ========== 联系方式 ==========
+         不做卡片：四条联系方式直接落在纸面上，以细线分隔；
+         每行只有左侧圆章图标与右侧衬线正文（均可直接点击）。 -->
     <section id="contact">
-        <h2>联系方式</h2>
-        <p>你可以通过以下方式联系我：</p>
-        <ul>
-            <li>Email: ruiyaowang2006@gmail.com</li>
-            <li>Email: 3094666738@qq.com</li>
-            <li>电话: 17805020309</li>
-            <li><a href="https://github.com/rio-one">GitHub</a></li>
+        <div class="ct-head">
+            <div class="ct-heading heading">
+                <h2 class="ct-title">联系方式</h2>
+                <span class="ct-en section-en">Contact</span>
+            </div>
+            <p class="ct-lead">项目上的交流、偶然冒出的想法，或者只是一句问候，都欢迎来信。</p>
+        </div>
+
+        <!-- 四条联系方式 -->
+        <ul class="ct-list">
+            <li class="ct-row">
+                <span class="ct-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                        <path d="m3.2 7.2 8 5.6a1.5 1.5 0 0 0 1.6 0l8-5.6"/>
+                    </svg>
+                </span>
+                <a class="ct-value" href="mailto:ruiyaowang2006@gmail.com">ruiyaowang2006@gmail.com</a>
+            </li>
+
+            <li class="ct-row">
+                <span class="ct-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-6l-2 3h-4l-2-3H2"/>
+                        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+                    </svg>
+                </span>
+                <a class="ct-value" href="mailto:3094666738@qq.com">3094666738@qq.com</a>
+            </li>
+
+            <li class="ct-row">
+                <span class="ct-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </span>
+                <a class="ct-value" href="tel:17805020309">178 0502 0309</a>
+            </li>
+
+            <li class="ct-row">
+                <span class="ct-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                </span>
+                <a class="ct-value" href="https://github.com/rio-one" target="_blank" rel="noopener">github.com/rio-one</a>
+            </li>
         </ul>
     </section>
 
-    <!-- ========== 拾穗 ========== -->
+    <!-- ========== 拾穗 ==========
+         不做卡片，直接落在纸面上：标题、引子之后是一条细线分隔的
+         目录行（左端时段，右端「展开」）；点开后条目在下方摊开，
+         每句以点线引到日期，像书目里的目录页。 -->
     <section id="pickup">
-        <h2>拾穗</h2>
-        <p>拾穗这个概念是我在via上见到的，真好，借用了，点击下面按钮即可看到</p>
-        <button onclick="showMore()">这是这次更新的拾穗</button>
-        <p id="more" style="display:none;">
-            十分好月，不照人圆-----2026/7/14<br>
-            遍身罗绮者，不是养蚕人-----2026/7/15<br>
-            鱼没浪痕圆，流红起，翻笑东风难扫-----2026/7/26<br>
-            无为其所不为，无欲其所不欲-----2026/11/17<br>
-            过尽千帆皆不是-----2026/12/5
-        </p>
+        <div class="pickup-head">
+            <div class="pickup-heading heading">
+                <h2 class="pickup-title">拾穗</h2>
+                <span class="pickup-en section-en">Gleanings</span>
+            </div>
+            <p class="pickup-lead">「拾穗」这个名字是在 via 上遇见的——真好，便借来了。把随手读到的、听到的句子留在这里，像在收割后的田里弯腰拾起几穗，舍不得让它们落在地里。</p>
+        </div>
+
+        <div class="pickup-bar">
+            <p class="pickup-meta">
+                <span>2026.07 — 2026.12</span>
+            </p>
+            <button class="pickup-toggle" id="pickupToggle" type="button"
+                aria-expanded="false" aria-controls="pickupFold"
+                data-open-text="收起" data-closed-text="展开">
+                <span class="pickup-toggle-text">展开</span>
+                <span class="pickup-toggle-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+
+        <div class="pickup-fold" id="pickupFold">
+            <div class="pickup-fold-inner">
+                <ol class="pickup-list">
+                    <li class="pickup-item">
+                        <p class="pickup-quote">十分好月，不照人圆</p>
+                        <span class="pickup-leader" aria-hidden="true"></span>
+                        <time class="pickup-date" datetime="2026-07-14">2026.07.14</time>
+                    </li>
+                    <li class="pickup-item">
+                        <p class="pickup-quote">遍身罗绮者，不是养蚕人</p>
+                        <span class="pickup-leader" aria-hidden="true"></span>
+                        <time class="pickup-date" datetime="2026-07-15">2026.07.15</time>
+                    </li>
+                    <li class="pickup-item">
+                        <p class="pickup-quote">鱼没浪痕圆，流红起，翻笑东风难扫</p>
+                        <span class="pickup-leader" aria-hidden="true"></span>
+                        <time class="pickup-date" datetime="2026-07-26">2026.07.26</time>
+                    </li>
+                    <li class="pickup-item">
+                        <p class="pickup-quote">无为其所不为，无欲其所不欲</p>
+                        <span class="pickup-leader" aria-hidden="true"></span>
+                        <time class="pickup-date" datetime="2026-11-17">2026.11.17</time>
+                    </li>
+                    <li class="pickup-item">
+                        <p class="pickup-quote">过尽千帆皆不是</p>
+                        <span class="pickup-leader" aria-hidden="true"></span>
+                        <time class="pickup-date" datetime="2026-12-05">2026.12.05</time>
+                    </li>
+                    <li class="pickup-item">
+                        <p class="pickup-quote">人有不为也，而后可以有为</p>
+                        <span class="pickup-leader" aria-hidden="true"></span>
+                        <time class="pickup-date" datetime="2026-12-09">2026.12.09</time>
+                    </li>
+                </ol>
+            </div>
+        </div>
     </section>
 
     <!-- ========== 留言板（Giscus） ========== -->
@@ -181,27 +401,64 @@
          （rio-one.github.io）直接调接口会被 403。所以那一页放在云
          服务域名下，这里只负责把它框进来、并按它报回来的高度撑开。 -->
     <section id="guestbook">
-        <h2>💬 留言板</h2>
-        <p>不用登录，也不用打字注册，写一句就留在这里。想听见声音，走下面那条。</p>
-        <p class="voice-link">
-            不想打字？<a href="https://voice-wall-48226.app.workbuddy.host/?sharecode=EFZBLETMSB">按住说一句 →</a>
-            <span>声音留在那一页上，别人打开就能听到</span>
-        </p>
-        <div class="cm-frame">
-            <iframe id="cmframe" title="留言板"
-                src="https://voice-wall-48226.app.workbuddy.host/comments.html?sharecode=EFZBLETMSB"
-                loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="gb-layout">
+            <!-- 左栏：标题、引子、声音留言入口（宽屏下随滚动轻轻停驻） -->
+            <div class="gb-aside">
+                <div class="gb-heading heading">
+                    <h2 class="gb-title">留言板</h2>
+                    <span class="gb-en section-en">Guestbook</span>
+                </div>
+                <p class="gb-lead">不必登录，也不用注册。想说什么，写下来就好；每一句，都会被好好收在这里。</p>
+                <a class="gb-voice" href="https://voice-wall-48226.app.workbuddy.host/?sharecode=EFZBLETMSB">
+                    <span class="gb-voice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <path d="M4 10v4M8 7.5v9M12 5v14M16 7.5v9M20 10v4"/>
+                        </svg>
+                    </span>
+                    <span class="gb-voice-copy">
+                        <span class="gb-voice-title">不想打字？按住说一句<span class="gb-voice-arrow" aria-hidden="true">→</span></span>
+                        <span class="gb-voice-desc">声音留在那一页，打开就能听到</span>
+                    </span>
+                </a>
+            </div>
+
+            <!-- 右栏：暖纸留言笺。留言页本身是透明底，这里用内外两层纸框
+                 把它托起来，看起来就是笺纸上的一段字；高度仍由里面那页报上来。 -->
+            <div class="gb-main">
+                <div class="gb-panel">
+                    <div class="gb-panel-inner">
+                        <iframe id="cmframe" title="留言板"
+                            src="https://voice-wall-48226.app.workbuddy.host/comments.html?sharecode=EFZBLETMSB"
+                            loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <p class="gb-fallback">
+                    留言区没出来？<a href="https://voice-wall-48226.app.workbuddy.host/comments.html?sharecode=EFZBLETMSB" target="_blank" rel="noopener">单独打开这一页 →</a>
+                </p>
+            </div>
         </div>
-        <p class="cm-fallback">
-            留言区没出来？<a href="https://voice-wall-48226.app.workbuddy.host/comments.html?sharecode=EFZBLETMSB" target="_blank" rel="noopener">单独打开这一页 →</a>
-        </p>
     </section>
 
     <footer>
         <p>&copy; 2026 王睿尧。所有权利保留。</p>
     </footer>
+    </div><!-- /.wrapper -->
+
+    <!-- 行路地图的大图查看层 -->
+    <div class="tm-lightbox" id="tmLightbox" hidden role="dialog" aria-modal="true" aria-label="行路照片大图">
+        <button type="button" class="tm-lb-close" id="tmLbClose" aria-label="关闭大图">×</button>
+        <button type="button" class="tm-lb-nav tm-lb-prev" id="tmPrev" aria-label="上一张">‹</button>
+        <figure class="tm-lb-figure">
+            <img id="tmLbImg" src="" alt="">
+            <figcaption id="tmLbCaption"></figcaption>
+        </figure>
+        <button type="button" class="tm-lb-nav tm-lb-next" id="tmNext" aria-label="下一张">›</button>
+    </div>
 
     <script src="components/Carousel.js"></script>
+    <script src="components/china-map-data.js"></script>
+    <script src="components/travel-data.js"></script>
+    <script src="components/TravelMap.js"></script>
     <script src="script.js"></script>
 
     <script>

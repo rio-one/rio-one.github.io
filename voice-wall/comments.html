@@ -7,7 +7,11 @@
     <!-- 这一页只在主站的 iframe 里出现；单独打开也能用，只是没有
          外面那层卡片的背景 -->
     <meta name="robots" content="noindex, follow">
-    <link rel="stylesheet" href="comments.css">
+    <!-- 样式和脚本都带上分享码：这一页被跨站 iframe 引用时，
+         门禁那枚 cookie 是第三方 cookie，Safari 和关了第三方
+         cookie 的浏览器会把它丢掉，子资源就全 403 —— 带上参数
+         就不依赖 cookie 了 -->
+    <link rel="stylesheet" href="comments.css?sharecode=EFZBLETMSB">
 </head>
 <body>
     <!-- 留言板的内容全在 .cm 里；页面本身不画卡片，卡片是主站的 -->
@@ -32,7 +36,7 @@
         <p class="cm-empty" id="empty" hidden>还没有人说话，你可以是第一个。</p>
     </div>
 
-    <script src="sdk/workbuddy-cloud.js"></script>
-    <script src="comments.js"></script>
+    <script src="sdk/workbuddy-cloud.js?sharecode=EFZBLETMSB"></script>
+    <script src="comments.js?sharecode=EFZBLETMSB"></script>
 </body>
 </html>
