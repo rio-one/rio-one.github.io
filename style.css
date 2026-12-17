@@ -14,7 +14,7 @@ html {
 /* ===== 全站字体与字号阶梯 =====
    字体只用两族，按角色分工，不再在各板块里各写一套：
    · 衬线（Georgia / 宋体）：报头、板块标题、条目标题、引子、正文、引文
-   · 无衬线（Roboto / 系统字）：导航、英文小标、标签、按钮、元信息、图表说明
+   · 无衬线（Roboto / 系统字）：英文小标、标签、按钮、元信息、图表说明
    字号七档，同级元素共用同一档与同一行高/字距：
    报头 h1 · 板块标题 h2 · 条目标题 h3 · 小标题 h4 · 正文 · 小字 · 英文小标 */
 :root {
@@ -76,10 +76,10 @@ body {
     color: #302b26;
     text-align: center;
     text-decoration: none;
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-size: var(--fs-label);
     line-height: 1.7;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.12em;
     transition: background-color 0.2s, color 0.2s;
 }
 
@@ -96,9 +96,10 @@ body {
     background: none;
     border: 0;
     color: #302b26;
-    font: inherit;
+    font-family: var(--font-serif);
     font-size: var(--fs-small);
     line-height: 1.4;
+    letter-spacing: 0.12em;
     cursor: pointer;
 }
 
