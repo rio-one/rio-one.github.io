@@ -31,8 +31,8 @@ html {
     --fs-label: 0.75rem;
     --fs-eyebrow: 0.7rem;
 
-    --lh-heading: 1.3;
-    --lh-body: 1.95;
+    --lh-heading: 1.2;
+    --lh-body: 1.638;
 }
 
 body {
@@ -41,7 +41,7 @@ body {
     /* 暖纸底色取自 liranmao.github.io/cv-to-homepage 的 editorial 主题（?background=none，纯色无纹理） */
     background-color: #f5f0e7;
     color: #333;
-    line-height: 1.6;
+    line-height: 1.344;
     overflow-wrap: anywhere;
 }
 
@@ -49,7 +49,7 @@ body {
 .wrapper {
     width: min(1020px, calc(100% - 80px));
     margin: 0 auto;
-    padding-bottom: 20px;
+    padding-bottom: 17px;
 }
 
 /* ===== 顶部导航条（模板 topnav：纸底 + 下边 1px 细线，链接右对齐） ===== */
@@ -72,13 +72,13 @@ body {
 }
 
 .topnav a.normal {
-    padding: 14px 16px;
+    padding: 12px 16px;
     color: #302b26;
     text-align: center;
     text-decoration: none;
     font-family: var(--font-serif);
     font-size: var(--fs-label);
-    line-height: 1.7;
+    line-height: 1.428;
     letter-spacing: 0.12em;
     transition: background-color 0.2s, color 0.2s;
 }
@@ -97,28 +97,28 @@ body {
 .menu-toggle {
     display: none;
     margin-left: auto;
-    padding: 14px 20px;
+    padding: 12px 20px;
     background: none;
     border: 0;
     color: #302b26;
     font-family: var(--font-serif);
     font-size: var(--fs-small);
-    line-height: 1.4;
+    line-height: 1.2;
     letter-spacing: 0.12em;
     cursor: pointer;
 }
 
 /* ===== 抬头 ===== */
 /* 去掉原来的 #333 黑底；版式换成模板的报头：左对齐衬线大字 + 下方 3px 双线，
-   上留白 110px 给固定顶栏让位（同模板 editorial header） */
+   上留白约 92px 给固定顶栏让位（同模板 editorial header） */
 header {
-    padding: 110px 0 40px;
+    padding: 92px 0 34px;
     text-align: left;
     border-bottom: 3px double #302b26;
 }
 
 header h1 {
-    margin: 0 0 20px;
+    margin: 0 0 17px;
     color: #302b26;
     font-family: var(--font-serif);
     font-size: var(--fs-hero);
@@ -130,23 +130,23 @@ header h1 {
 /* ===== 通用 section ===== */
 /* 纸色铺满整页；板块不再有卡片底，改用模板的 1px 细线（--line #cfc5b5）分隔 */
 section {
-    padding: 12px 0 28px;
-    margin: 0 0 30px;
+    padding: 10px 0 24px;
+    margin: 0 0 25px;
     background-color: transparent;
     border-bottom: 1px solid #cfc5b5;
 }
 
 /* 报头双线与第一个板块之间留白，同模板 main 的上内边距 */
 header + section {
-    padding-top: 44px;
+    padding-top: 37px;
 }
 
 /* 板块标题行：中文标题 + 右侧英文小标，基线对齐；右侧不再接横线 */
 .heading {
     display: flex;
     align-items: baseline;
-    gap: 16px;
-    margin: 0 0 16px;
+    gap: 13px;
+    margin: 0 0 13px;
 }
 
 .heading h2,
@@ -156,7 +156,7 @@ header + section {
 
 /* 子标题行（行路 / 瞬间）：沿用 h3 的上下间距 */
 .heading-sub {
-    margin: 16px 0 8px;
+    margin: 13px 0 6.7px;
 }
 
 /* 英文小标：所有板块共用同一无衬线字形、字号与字距 */
@@ -168,7 +168,7 @@ header + section {
     color: #b3a68f;
     font-family: var(--font-sans);
     font-size: var(--fs-eyebrow);
-    line-height: 1.4;
+    line-height: 1.2;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -182,7 +182,7 @@ h2 {
     font-weight: 400;
     line-height: var(--lh-heading);
     letter-spacing: 0.12em;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 h3 {
@@ -190,9 +190,9 @@ h3 {
     font-family: var(--font-serif);
     font-size: var(--fs-h3);
     font-weight: 400;
-    line-height: 1.35;
+    line-height: 1.2;
     letter-spacing: 0.01em;
-    margin: 16px 0 8px 0;
+    margin: 13px 0 6.7px 0;
 }
 
 h4 {
@@ -200,9 +200,9 @@ h4 {
     font-family: var(--font-serif);
     font-size: var(--fs-h4);
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.2;
     letter-spacing: 0.02em;
-    margin: 8px 0 4px 0;
+    margin: 6.7px 0 3.4px 0;
 }
 
 p {
@@ -211,7 +211,7 @@ p {
     font-size: var(--fs-body);
     line-height: var(--lh-body);
     letter-spacing: 0.02em;
-    margin: 6px 0;
+    margin: 5px 0;
 }
 
 ul {
@@ -224,7 +224,7 @@ ul {
 }
 
 ul li {
-    margin: 6px 0;
+    margin: 5px 0;
 }
 
 a {
@@ -241,21 +241,21 @@ a:hover {
     color: #94a3b8;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 #music-player .music-item {
-    margin-bottom: 20px;
+    margin-bottom: 17px;
 }
 
 /* 曲目名属于条目标题档（同 h3），不是板块标题 */
 #music-player .music-item h2 {
-    margin: 0 0 4px;
+    margin: 0 0 3.4px;
     color: #1e293b;
     font-size: var(--fs-h3);
-    line-height: 1.35;
+    line-height: 1.2;
     letter-spacing: 0.01em;
 }
 
@@ -263,18 +263,18 @@ a:hover {
     width: 100%;
     max-width: 400px;
     display: block;
-    margin-top: 6px;
+    margin-top: 5px;
 }
 
 /* ===== 关于我 · 留白与一段自述 =====
    只保留宋体标题与一段可自行填写的文字：左侧限宽 620px（约 36 字一行），
    右侧先留白，之后按选定的方案再补内容。 */
 #about {
-    padding-bottom: 44px;
+    padding-bottom: 37px;
 }
 
 .about-heading {
-    margin: 0 0 26px;
+    margin: 0 0 22px;
 }
 
 .about-title {
@@ -292,7 +292,7 @@ a:hover {
 
 @media (max-width: 480px) {
     .about-heading {
-        margin-bottom: 20px;
+        margin-bottom: 17px;
     }
 }
 
@@ -311,7 +311,7 @@ a:hover {
 
 /* 桌面端这句主标题保持单行；手机端在下方媒体查询里恢复自然换行 */
 .belief-head h2 {
-    margin: 0 0 16px;
+    margin: 0 0 13px;
     color: #2b2620;
     white-space: nowrap;
 }
@@ -327,14 +327,14 @@ a:hover {
 .belief-list {
     display: flex;
     flex-direction: column;
-    gap: 44px;
-    margin-top: 38px;
+    gap: 37px;
+    margin-top: 32px;
 }
 
 .belief-entry {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: clamp(24px, 4.5vw, 56px);
+    gap: clamp(20px, 3.8vw, 47px);
     align-items: center;
 }
 
@@ -351,7 +351,7 @@ a:hover {
 }
 
 .belief-entry + .belief-entry {
-    padding-top: 44px;
+    padding-top: 37px;
     border-top: 1px solid #e7dece;
 }
 
@@ -385,16 +385,16 @@ a:hover {
 }
 
 .belief-role {
-    margin: 0 0 6px;
+    margin: 0 0 5px;
     color: #9b4c32;
     font-family: var(--font-sans);
     font-size: var(--fs-label);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.18em;
 }
 
 .belief-text h3 {
-    margin: 0 0 16px;
+    margin: 0 0 13px;
     color: #2b2620;
 }
 
@@ -408,7 +408,7 @@ a:hover {
 }
 
 .belief-body p {
-    margin: 0 0 0.85em;
+    margin: 0 0 0.71em;
     color: #4c453b;
 }
 
@@ -419,8 +419,8 @@ a:hover {
 .belief-motto {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 22px 0 0;
+    gap: 10px;
+    margin: 18px 0 0;
     color: #8a4a34;
     font-size: var(--fs-body);
     line-height: var(--lh-body);
@@ -437,14 +437,14 @@ a:hover {
 
 @media (max-width: 820px) {
     .belief-list {
-        gap: 34px;
-        margin-top: 30px;
+        gap: 29px;
+        margin-top: 25px;
     }
 
     .belief-entry,
     .belief-entry:nth-child(even) {
         grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
+        gap: 18px;
     }
 
     .belief-entry:nth-child(even) .belief-photo,
@@ -453,7 +453,7 @@ a:hover {
     }
 
     .belief-entry + .belief-entry {
-        padding-top: 34px;
+        padding-top: 29px;
     }
 
     .belief-photo {
@@ -463,34 +463,34 @@ a:hover {
 
 /* ===== 项目卡片 ===== */
 .project-card {
-    padding: 14px 18px;
+    padding: 12px 18px;
 }
 
 .project-card + .project-card {
-    margin-top: 16px;
+    margin-top: 13px;
 }
 
 .project-card h3 {
-    margin: 0 0 6px 0;
+    margin: 0 0 5px 0;
     color: #1e293b;
 }
 
 .project-card .project-meta {
-    margin: 0 0 8px 0;
+    margin: 0 0 6.7px 0;
     color: #64748b;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
 }
 
 .project-card ul {
-    margin: 6px 0;
+    margin: 5px 0;
 }
 
 /* ===== 技术栈 ===== */
 .skills-section {
-    margin: 8px 0;
+    margin: 6.7px 0;
 }
 
 .skills-section h4 {
@@ -498,7 +498,7 @@ a:hover {
 }
 
 .skills-section p {
-    margin: 4px 0 8px 16px;
+    margin: 3.4px 0 6.7px 16px;
 }
 
 /* ══ Carousel ═══════════════════════════════════════════════
@@ -534,7 +534,7 @@ a:hover {
     position: relative;
     width: 100%;
     max-width: 1100px;
-    margin: 18px auto 10px;
+    margin: 15px auto 8.4px;
     font-family: var(--font-ui);
     user-select: none;
     -webkit-user-select: none;
@@ -657,7 +657,7 @@ a:hover {
 .moment-wall {
     columns: 3;
     column-gap: 16px;
-    margin: 14px 0 4px;
+    margin: 12px 0 3.4px;
     max-width: 1080px;
 }
 
@@ -665,8 +665,8 @@ a:hover {
     break-inside: avoid;
     -webkit-column-break-inside: avoid;
     page-break-inside: avoid;
-    margin: 0 0 16px;
-    padding: 20px 22px 18px;
+    margin: 0 0 13px;
+    padding: 17px 22px 15px;
     background: #fff;
     border: 1px solid #e8ecf2;
     border-radius: 16px;
@@ -681,7 +681,7 @@ a:hover {
 }
 
 .moment-quote {
-    margin: 0 0 16px;
+    margin: 0 0 13px;
     color: #1e293b;
     font-family: var(--font-serif);
     font-size: var(--fs-body);
@@ -692,7 +692,7 @@ a:hover {
 .moment-person {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .moment-avatar {
@@ -710,7 +710,7 @@ a:hover {
     font-family: var(--font-sans);
     font-size: var(--fs-small);
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.2;
     letter-spacing: 0.02em;
 }
 
@@ -731,7 +731,7 @@ a:hover {
    不做卡片：四条联系方式直接落在纸面上，以细线分隔，每行只有
    左侧圆章图标与右侧衬线正文。悬停时圆章染成赭色实底、正文转赭。 */
 #contact {
-    padding-bottom: 44px;
+    padding-bottom: 37px;
 }
 
 .ct-title {
@@ -747,7 +747,7 @@ a:hover {
 
 /* ── 四条联系方式：不做卡片，直接落在纸面上 ── */
 .ct-list {
-    margin: 26px 0 0;
+    margin: 22px 0 0;
     padding: 0;
     list-style: none;
     color: inherit;
@@ -761,7 +761,7 @@ a:hover {
     align-items: center;
     column-gap: 18px;
     margin: 0;
-    padding: 20px 0;
+    padding: 17px 0;
 }
 
 .ct-row + .ct-row::before {
@@ -816,7 +816,7 @@ a:hover {
     color: #3d352c;
     font-family: var(--font-serif);
     font-size: var(--fs-h4);
-    line-height: 1.5;
+    line-height: 1.26;
     letter-spacing: 0.02em;
     text-decoration: none;
     transition: color 0.3s ease;
@@ -842,13 +842,13 @@ a:hover {
 
 @media (max-width: 640px) {
     .ct-list {
-        margin-top: 20px;
+        margin-top: 17px;
     }
 
     .ct-row {
         grid-template-columns: 38px minmax(0, 1fr);
         column-gap: 12px;
-        padding: 16px 0;
+        padding: 13px 0;
     }
 
     .ct-icon {
@@ -896,7 +896,7 @@ a:hover {
    标题与引子落在外头，条目收进柔纸面板；按一下轻轻摊开。
    每则句子以点线引到右端日期，像目录页；悬停时左侧浮起一道赭色细签。 */
 #pickup {
-    padding-bottom: 44px;
+    padding-bottom: 37px;
 }
 
 .pickup-title {
@@ -916,9 +916,9 @@ a:hover {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px 20px;
-    margin-top: 26px;
-    padding: 15px 2px;
+    gap: 12px 20px;
+    margin-top: 22px;
+    padding: 13px 2px;
     border-top: 1px solid #dcd1bd;
     border-bottom: 1px solid #dcd1bd;
 }
@@ -927,12 +927,12 @@ a:hover {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
+    gap: 5px 12px;
     margin: 0;
     color: #8c7f6b;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
 }
@@ -941,15 +941,15 @@ a:hover {
 .pickup-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 8px 17px;
+    gap: 8.4px;
+    padding: 6.7px 17px;
     background: transparent;
     border: 1px solid #d5c1a5;
     border-radius: 999px;
     color: #8a4a34;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.5;
+    line-height: 1.26;
     letter-spacing: 0.08em;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -998,7 +998,7 @@ a:hover {
     top: 50%;
     width: 12px;
     height: 1.5px;
-    margin: -0.75px 0 0 -6px;
+    margin: -0.6px 0 0 -6px;
     border-radius: 2px;
     background: currentColor;
 }
@@ -1041,7 +1041,7 @@ a:hover {
 /* ── 条目：句子 · 点线 · 日期，直接排在纸面上 ── */
 .pickup-list {
     margin: 0;
-    padding: 10px 0 12px;
+    padding: 8.4px 0 10px;
     list-style: none;
     border-bottom: 1px solid #dcd1bd;
 }
@@ -1051,9 +1051,9 @@ a:hover {
     position: relative;
     display: flex;
     align-items: baseline;
-    gap: 14px;
+    gap: 12px;
     margin: 0 -10px;
-    padding: 13px 10px 13px 18px;
+    padding: 11px 10px 11px 18px;
     border-radius: 10px;
     opacity: 0;
     transform: translateY(10px);
@@ -1127,7 +1127,7 @@ a:hover {
     color: #a3906f;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -1142,9 +1142,9 @@ a:hover {
     .pickup-bar {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
-        margin-top: 22px;
-        padding: 14px 0;
+        gap: 10px;
+        margin-top: 18px;
+        padding: 12px 0;
     }
 
     .pickup-toggle {
@@ -1156,8 +1156,8 @@ a:hover {
     .pickup-item {
         flex-direction: column-reverse;
         align-items: flex-start;
-        gap: 2px;
-        padding: 12px 10px 12px 16px;
+        gap: 1.7px;
+        padding: 10px 10px 10px 16px;
     }
 
     .pickup-leader {
@@ -1188,13 +1188,13 @@ a:hover {
    高度撑开（见 index.html 尾部那段）。纸色、宋体与赭色点缀都沿用
    拾穗与信仰的写法，让这一块和整页是同一种纸。 */
 #guestbook {
-    padding-bottom: 44px;
+    padding-bottom: 37px;
 }
 
 .gb-layout {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: clamp(28px, 4.4vw, 52px);
+    gap: clamp(24px, 3.7vw, 44px);
     align-items: start;
 }
 
@@ -1219,9 +1219,9 @@ a:hover {
 .gb-voice {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-top: 22px;
-    padding: 14px 16px;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 12px 16px;
     background: linear-gradient(168deg, #fdfaf4 0%, #f8f2e8 100%);
     border: 1px solid #e7dcc8;
     border-radius: 16px;
@@ -1273,7 +1273,7 @@ a:hover {
 .gb-voice-copy {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2.5px;
     min-width: 0;
 }
 
@@ -1281,7 +1281,7 @@ a:hover {
     color: #3d352c;
     font-family: var(--font-serif);
     font-size: var(--fs-body);
-    line-height: 1.5;
+    line-height: 1.26;
     letter-spacing: 0.03em;
     transition: color 0.35s ease;
 }
@@ -1304,14 +1304,14 @@ a:hover {
     color: #8c7f6b;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
 }
 
 /* ── 留言笺：外框 + 内细线，纸色同拾穗的摘录簿 ── */
 .gb-panel {
     position: relative;
-    padding: 8px;
+    padding: 6.7px;
     background: linear-gradient(168deg, #fdfaf4 0%, #f8f2e8 100%);
     border: 1px solid #e9dfcd;
     border-radius: 22px;
@@ -1320,7 +1320,7 @@ a:hover {
 }
 
 .gb-panel-inner {
-    padding: clamp(18px, 2.8vw, 28px);
+    padding: clamp(15px, 2.4vw, 24px);
     background: rgba(255, 253, 248, 0.6);
     border: 1px solid rgba(155, 76, 50, 0.11);
     border-radius: 15px;
@@ -1337,18 +1337,18 @@ a:hover {
 
 /* 兜底出口：安静地靠在笺纸右下角 */
 .gb-fallback {
-    margin: 12px 4px 0;
+    margin: 10px 4px 0;
     color: #9a8d7a;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
     text-align: right;
 }
 
 .gb-fallback a {
     margin-left: 4px;
-    padding-bottom: 1px;
+    padding-bottom: 0.8px;
     color: #8a4a34;
     border-bottom: 1px dotted rgba(155, 76, 50, 0.45);
     transition: color 0.3s ease, border-color 0.3s ease;
@@ -1363,7 +1363,7 @@ a:hover {
 @media (max-width: 860px) {
     .gb-layout {
         grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
+        gap: 18px;
     }
 
     .gb-aside {
@@ -1372,7 +1372,7 @@ a:hover {
 
     .gb-voice {
         max-width: 420px;
-        margin-top: 18px;
+        margin-top: 15px;
     }
 
     .gb-fallback {
@@ -1383,8 +1383,8 @@ a:hover {
 
 @media (max-width: 640px) {
     .gb-voice {
-        gap: 12px;
-        padding: 12px 14px;
+        gap: 10px;
+        padding: 10px 14px;
     }
 
     .gb-voice-icon {
@@ -1393,12 +1393,12 @@ a:hover {
     }
 
     .gb-panel {
-        padding: 6px;
+        padding: 5px;
         border-radius: 18px;
     }
 
     .gb-panel-inner {
-        padding: 16px 14px;
+        padding: 13px 14px;
         border-radius: 12px;
     }
 }
@@ -1420,16 +1420,16 @@ a:hover {
 /* ===== 页脚 ===== */
 footer {
     text-align: center;
-    padding: 16px 0;
+    padding: 13px 0;
     background-color: transparent;
     color: #000;
-    margin: 16px 0;
+    margin: 13px 0;
 }
 
 footer p {
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
 }
 
@@ -1465,16 +1465,16 @@ footer p {
     }
 
     header {
-        padding: 92px 0 28px;
+        padding: 77px 0 24px;
     }
 
     section {
-        padding: 12px 0 24px;
-        margin: 0 0 26px;
+        padding: 10px 0 20px;
+        margin: 0 0 22px;
     }
 
     header + section {
-        padding-top: 32px;
+        padding-top: 27px;
     }
 
     .mobile-br {
@@ -1502,11 +1502,11 @@ footer p {
    ============================================================ */
 .tm {
     max-width: 1080px;
-    margin: 12px auto 6px;
+    margin: 10px auto 5px;
 }
 
 .tm-intro {
-    margin: 2px 0 14px;
+    margin: 1.7px 0 12px;
     color: #64748b;
     font-family: var(--font-serif);
     font-size: var(--fs-body);
@@ -1517,7 +1517,7 @@ footer p {
 .tm-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.8fr);
-    gap: 18px;
+    gap: 15px;
     align-items: stretch;
 }
 
@@ -1529,7 +1529,7 @@ footer p {
     justify-content: center;
     min-width: 0;
     min-height: 420px;
-    padding: 8px 10px 12px;
+    padding: 6.7px 10px 10px;
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 14px;
@@ -1589,14 +1589,14 @@ footer p {
     left: 0;
     top: 0;
     z-index: 5;
-    padding: 5px 12px;
+    padding: 4.2px 12px;
     border-radius: 999px;
     background: #1e293b;
     color: #fff;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.2;
     letter-spacing: 0.02em;
     white-space: nowrap;
     pointer-events: none;
@@ -1705,44 +1705,44 @@ footer p {
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 16px 18px 18px;
+    padding: 13px 18px 15px;
 }
 
 .tm-meta {
-    margin: 0 0 4px;
+    margin: 0 0 3.4px;
     color: #6b7280;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
 }
 
 .tm-title {
-    margin: 0 0 8px;
+    margin: 0 0 6.7px;
     color: #111827;
 }
 
 .tm-note {
-    margin: 0 0 10px;
+    margin: 0 0 8.4px;
     color: #475569;
 }
 
 .tm-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 5px;
+    margin-bottom: 10px;
 }
 
 .tm-tag {
-    padding: 2px 10px;
+    padding: 1.7px 10px;
     color: #1d4ed8;
     background: #eff6ff;
     border: 1px solid #bfdbfe;
     border-radius: 999px;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.5;
+    line-height: 1.26;
     letter-spacing: 0.02em;
 }
 
@@ -1755,7 +1755,7 @@ footer p {
 .tm-gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 6.7px;
     margin-top: auto;
 }
 
@@ -1788,15 +1788,15 @@ footer p {
 }
 
 .tm-hint {
-    margin: 10px 0 0;
-    padding: 6px 10px;
+    margin: 8.4px 0 0;
+    padding: 5px 10px;
     color: #92400e;
     background: #fffbeb;
     border: 1px solid #fde68a;
     border-radius: 8px;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
     letter-spacing: 0.02em;
 }
 
@@ -1804,19 +1804,19 @@ footer p {
 .tm-footer {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
     align-items: center;
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .tm-stats {
     display: grid;
     grid-template-columns: repeat(3, 78px);
-    gap: 8px;
+    gap: 6.7px;
 }
 
 .tm-stats div {
-    padding: 8px 14px;
+    padding: 6.7px 14px;
     background: #f8fafc;
     border: 1px solid #e5e7eb;
     border-radius: 10px;
@@ -1833,14 +1833,14 @@ footer p {
     font-family: var(--font-serif);
     font-size: var(--fs-h4);
     font-weight: 400;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
 .tm-stats span {
     color: #6b7280;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.5;
+    line-height: 1.26;
     letter-spacing: 0.02em;
 }
 
@@ -1848,11 +1848,11 @@ footer p {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 5px;
 }
 
 .tm-chip {
-    padding: 5px 12px;
+    padding: 4.2px 12px;
     color: #334155;
     background: #fff;
     border: 1px solid #e5e7eb;
@@ -1890,7 +1890,7 @@ footer p {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 28px;
+    padding: 24px;
     background: rgba(10, 15, 25, 0.86);
 }
 
@@ -1915,11 +1915,11 @@ footer p {
 }
 
 .tm-lb-figure figcaption {
-    margin-top: 12px;
+    margin-top: 10px;
     color: #e5e7eb;
     font-family: var(--font-sans);
     font-size: var(--fs-small);
-    line-height: 1.6;
+    line-height: 1.344;
 }
 
 .tm-lb-close,
@@ -1999,13 +1999,13 @@ body.tm-lb-open {
     }
 
     .tm-body {
-        padding: 14px;
+        padding: 12px;
     }
 
     .tm-map-shell {
         justify-content: flex-start;
         overflow-x: auto;
-        padding: 8px 6px 10px;
+        padding: 6.7px 6px 8.4px;
         -webkit-overflow-scrolling: touch;
     }
 
